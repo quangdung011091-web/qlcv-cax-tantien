@@ -49,13 +49,17 @@
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
+    // =========================================================================
+    // CẤU HÌNH FIREBASE DỰ ÁN cax-tantien (ĐÃ TÍCH HỢP SẴN CHO 23 CBCS)
+    // =========================================================================
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyAN-dX-UqvcnrKMLPCNaadV0n1gloQGEiE",
+      authDomain: "cax-tantien.firebaseapp.com",
+      projectId: "cax-tantien",
+      storageBucket: "cax-tantien.firebasestorage.app",
+      messagingSenderId: "175440868090",
+      appId: "1:175440868090:web:38819df52a12e4152ecf43",
+      measurementId: "G-0VMKBR32TH"
     };
 
     // =========================================================================
@@ -94,7 +98,6 @@
       { id: 'cb_23', name: 'Vũ Đình Long', rank: 'Cán bộ', position: 'CSKV', unit: 'Tổ Địa bàn số 2', role: 'officer', roleLevel: 3, domain: 'Địa bàn số 2', villages: 'Thôn Cao Mộc (Chính)' }
     ];
 
-    // Danh mục Lĩnh vực chuyên môn gắn với Chỉ huy phụ trách lĩnh vực
     const WORK_DOMAINS = [
       { id: 'dom_pctp', name: 'Công tác Phòng chống tội phạm', commanderId: 'cb_03', commanderLabel: 'Trung tá Đinh Văn Nghị (Phó Trưởng CAX)' },
       { id: 'dom_cskv', name: 'Lĩnh vực Cảnh sát khu vực', commanderId: 'cb_06', commanderLabel: 'Đại úy Nguyễn Duy Đạt (Phó Trưởng CAX)' },
@@ -219,8 +222,12 @@
 
       const [fbConfig, setFbConfig] = useState(() => {
         try {
-          const saved = localStorage.getItem('cax_tantien_fb_config');
-          return saved ? JSON.parse(saved) : DEFAULT_FIREBASE_CONFIG;
+          const saved = localStorage.getItem('cax_tantien_fb_config_v2');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.apiKey && parsed.apiKey !== 'YOUR_API_KEY') return parsed;
+          }
+          return DEFAULT_FIREBASE_CONFIG;
         } catch {
           return DEFAULT_FIREBASE_CONFIG;
         }
@@ -229,6 +236,7 @@
       const [fbInputText, setFbInputText] = useState('');
       const [dbInstance, setDbInstance] = useState(null);
       const [isCloudConnected, setIsCloudConnected] = useState(false);
+      const [cloudStatusMsg, setCloudStatusMsg] = useState('Đang kết nối máy chủ đồng bộ...');
 
       const [staffPins, setStaffPins] = useState(() => {
         try {
@@ -273,7 +281,7 @@
       const [showModalPins, setShowModalPins] = useState(false);
       const [pinModalMsg, setPinModalMsg] = useState({ type: '', text: '' });
 
-      // Modal giao việc mới (Hỗ trợ chọn nhiều CBCS liên địa bàn + Chỉ huy lĩnh vực + Chỉ huy địa bàn + Cán bộ tham mưu)
+      // Modal giao việc mới
       const [showTaskModal, setShowTaskModal] = useState(false);
       const [taskForm, setTaskForm] = useState({
         title: '',
@@ -303,7 +311,10 @@
 
       useEffect(() => {
         const initCloud = () => {
-          if (!window.FirebaseSDK || !fbConfig || fbConfig.apiKey === 'YOUR_API_KEY') return;
+          if (!window.FirebaseSDK || !fbConfig || !fbConfig.apiKey || fbConfig.apiKey === 'YOUR_API_KEY') {
+            setCloudStatusMsg('Chưa cấu hình Firebase');
+            return;
+          }
           try {
             const { initializeApp, getAuth, signInAnonymously, onAuthStateChanged, getFirestore, collection, doc, onSnapshot } = window.FirebaseSDK;
             const app = initializeApp(fbConfig, 'cax_tantien_v2_' + Date.now());
@@ -311,10 +322,15 @@
             const db = getFirestore(app);
             setDbInstance(db);
 
-            signInAnonymously(auth).catch(console.error);
+            signInAnonymously(auth).catch((err) => {
+              console.error('Lỗi đăng nhập ẩn danh Firebase:', err);
+              setCloudStatusMsg('Chưa bật Anonymous trên Firebase Console');
+            });
+
             onAuthStateChanged(auth, (user) => {
               if (!user) return;
               setIsCloudConnected(true);
+              setCloudStatusMsg('Đã kết nối dữ liệu trực tuyến dùng chung (23 CBCS)');
 
               onSnapshot(doc(db, 'cax_tantien_data', 'staff_pins'), (snap) => {
                 if (snap.exists()) {
@@ -322,6 +338,9 @@
                   setStaffPins(data);
                   localStorage.setItem('cax_tantien_pins', JSON.stringify(data));
                 }
+              }, (err) => {
+                console.error('Lỗi đọc Firestore:', err);
+                setCloudStatusMsg('Lỗi quyền đọc Firestore (Kiểm tra Rules)');
               });
 
               onSnapshot(collection(db, 'cax_tantien_tasks_v2'), (snapshot) => {
@@ -343,6 +362,7 @@
             });
           } catch (err) {
             console.error('Lỗi kết nối Firebase:', err);
+            setCloudStatusMsg('Lỗi khởi tạo Firebase');
           }
         };
 
@@ -357,22 +377,29 @@
       const handleSaveFirebaseConfig = (e) => {
         e.preventDefault();
         try {
-          const cleaned = fbInputText
-            .replace(/const\s+firebaseConfig\s*=\s*/, '')
-            .replace(/;$/, '')
-            .replace(/(\w+):/g, '"$1":')
-            .replace(/'/g, '"');
-          const parsed = JSON.parse(cleaned);
-          if (!parsed.apiKey || !parsed.projectId) {
-            alert('Thiếu apiKey hoặc projectId. Vui lòng kiểm tra lại đoạn mã Firebase!');
+          let raw = fbInputText.trim();
+          const startIdx = raw.indexOf('{');
+          const endIdx = raw.lastIndexOf('}');
+          if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+            alert('Vui lòng dán đoạn mã có chứa dấu ngoặc nhọn { ... }!');
             return;
           }
-          localStorage.setItem('cax_tantien_fb_config', JSON.stringify(parsed));
+          let cleaned = raw.slice(startIdx, endIdx + 1)
+            .replace(/[“”]/g, '"')
+            .replace(/[‘’]/g, "'")
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/,\s*}/g, '}');
+          const parsed = JSON.parse(cleaned);
+          if (!parsed.apiKey || !parsed.projectId) {
+            alert('Thiếu apiKey hoặc projectId. Vui lòng kiểm tra lại!');
+            return;
+          }
+          localStorage.setItem('cax_tantien_fb_config_v2', JSON.stringify(parsed));
           setFbConfig(parsed);
           setShowFbModal(false);
           alert('Đã lưu cấu hình đồng bộ trực tuyến thành công!');
-        } catch {
-          alert('Định dạng mã chưa chuẩn. Bạn hãy sao chép đúng phần trong dấu ngoặc nhọn { ... } của firebaseConfig nhé.');
+        } catch (err) {
+          alert('Định dạng mã chưa chuẩn: ' + err.message);
         }
       };
 
@@ -448,7 +475,6 @@
         alert(`Đã cấp lại mã PIN mặc định (1111) cho đồng chí ${staff.name}.`);
       };
 
-      // Các hàm hỗ trợ chọn nhiều checkbox trong Form giao việc
       const toggleArrayItem = (array, item) => {
         return array.includes(item) ? array.filter((i) => i !== item) : [...array, item];
       };
@@ -473,7 +499,6 @@
         });
       };
 
-      // Lưu nhiệm vụ mới (hỗ trợ đa cán bộ liên tổ địa bàn + 3 tuyến theo dõi)
       const handleAddTask = async (e) => {
         e.preventDefault();
         if (taskForm.assigneeIds.length === 0) {
@@ -607,7 +632,6 @@
         });
       };
 
-      // Kiểm tra nhiệm vụ có liên quan tới cán bộ đang đăng nhập không
       const isTaskRelatedToUser = (task, user) => {
         if (!user) return false;
         if (user.role === 'admin') return true;
@@ -760,18 +784,18 @@
                 </button>
 
                 <div className="pt-2 border-t border-slate-200 flex flex-col items-center gap-2">
-                  <span className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full ${
-                    isCloudConnected ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
+                  <span className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full font-medium ${
+                    isCloudConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
                   }`}>
                     <span className={`w-2 h-2 rounded-full ${isCloudConnected ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
-                    {isCloudConnected ? 'Đã kết nối dữ liệu trực tuyến dùng chung' : 'Chế độ lưu trên máy (Chưa kết nối Cloud)'}
+                    {cloudStatusMsg}
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowFbModal(true)}
-                    className="text-[11px] text-red-700 hover:underline font-medium"
+                    className="text-[11px] text-slate-500 hover:text-red-700 hover:underline font-medium"
                   >
-                    Cấu hình đồng bộ trực tuyến (Firebase) cho 23 đồng chí
+                    Cấu hình nâng cao (Firebase Project: {fbConfig.projectId})
                   </button>
                 </div>
               </form>
@@ -786,7 +810,7 @@
                   </div>
                   <form onSubmit={handleSaveFirebaseConfig} className="p-5 space-y-3 text-xs">
                     <p className="text-slate-600 leading-relaxed">
-                      Dán đoạn mã <strong>firebaseConfig</strong> lấy từ Firebase Console vào ô dưới đây để 23 đồng chí dùng chung dữ liệu thời gian thực:
+                      Hệ thống đã gắn sẵn dự án <strong>{fbConfig.projectId}</strong>. Chỉ nhập lại khi bạn muốn đổi sang dự án Firebase khác:
                     </p>
                     <textarea
                       rows={6}
@@ -1402,7 +1426,7 @@
             )}
           </main>
 
-          {/* ================= MODAL GIAO NHIỆM VỤ MỚI (THIẾT KẾ LẠI ĐA TUYẾN & ĐA CÁN BỘ) ================= */}
+          {/* ================= MODAL GIAO NHIỆM VỤ MỚI ================= */}
           {showTaskModal && (
             <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
               <div className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-4">
@@ -1415,7 +1439,6 @@
                 </div>
 
                 <form onSubmit={handleAddTask} className="p-4 sm:p-5 space-y-4 text-xs sm:text-sm max-h-[82vh] overflow-y-auto">
-                  {/* Phần 1: Nội dung & Tính chất */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div className="md:col-span-2">
                       <label className="block text-xs font-bold text-slate-700 mb-1">1. Nội dung nhiệm vụ / công việc *</label>
@@ -1442,7 +1465,6 @@
                     </div>
                   </div>
 
-                  {/* Phần 2: Lĩnh vực chuyên môn & Chỉ huy phụ trách lĩnh vực */}
                   <div className="p-3.5 rounded-xl bg-red-50/70 border border-red-200 grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-red-900 mb-1">
@@ -1476,7 +1498,6 @@
                     </div>
                   </div>
 
-                  {/* Phần 3: Chọn nhiều cán bộ thực hiện trên cả 2 Tổ Địa bàn */}
                   <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="text-xs font-bold text-blue-950">
@@ -1501,7 +1522,6 @@
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {/* Cột Tổ Địa bàn số 1 */}
                       <div className="bg-white p-2.5 rounded-lg border border-blue-200">
                         <p className="text-[11px] font-bold uppercase text-blue-800 mb-2 border-b pb-1">
                           Tổ Địa bàn số 1 (6 thôn)
@@ -1524,7 +1544,6 @@
                         </div>
                       </div>
 
-                      {/* Cột Tổ Địa bàn số 2 */}
                       <div className="bg-white p-2.5 rounded-lg border border-indigo-200">
                         <p className="text-[11px] font-bold uppercase text-indigo-800 mb-2 border-b pb-1">
                           Tổ Địa bàn số 2 (5 thôn)
@@ -1549,7 +1568,6 @@
                     </div>
                   </div>
 
-                  {/* Phần 4: Chỉ huy phụ trách địa bàn & Cán bộ Tổ Tham mưu tổng hợp */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
                       <label className="block text-xs font-bold text-amber-950 mb-2">
@@ -1591,7 +1609,6 @@
                     </div>
                   </div>
 
-                  {/* Phần 5: Hạn & Chỉ tiêu */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">Hạn hoàn thành</label>
