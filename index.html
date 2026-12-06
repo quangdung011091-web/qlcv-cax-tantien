@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="QLCV CAX Tân Tiến" />
-  <title>Quản Lý Công Việc - Công An Xã Tân Tiến (Bản V2)</title>
+  <title>Quản Lý Công Việc - Công An Xã Tân Tiến (Bản V3)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -63,7 +63,7 @@
     };
 
     // =========================================================================
-    // DANH SÁCH 23 CBCS CÔNG AN XÃ TÂN TIẾN (CẬP NHẬT PHÂN CÔNG LĨNH VỰC & ĐỊA BÀN)
+    // DANH SÁCH 23 CBCS CÔNG AN XÃ TÂN TIẾN
     // =========================================================================
     const STAFF_LIST = [
       // Ban Chỉ huy (06 đồng chí)
@@ -122,10 +122,11 @@
       { id: 'v_11', team: 'Tổ Địa bàn số 2', village: 'Thôn Cao Mộc', primary: 'Vũ Đình Long', support: 'Nguyễn Đức Lập', commanders: 'Đ/c Đinh Văn Nghị & Đ/c Nguyễn Tri Toản', focus: 'Nắm tình hình, quản lý địa bàn; chủ động tham mưu công tác an ninh, tuyên truyền và giải quyết vụ việc ANTT tại địa bàn.' }
     ];
 
+    // Dữ liệu nhiệm vụ mẫu V3: có Checklist đầu việc cụ thể + Ghi nhận kết quả từng CBCS + Ý kiến/Giải trình
     const INITIAL_TASKS = [
       {
-        id: 'task_v2_1',
-        title: 'Tổng kiểm tra, rà soát cơ sở kinh doanh có điều kiện về ANTT và PCCC trên toàn địa bàn 11 thôn',
+        id: 'task_v3_1',
+        title: 'Tổng kiểm tra, rà soát cơ sở kinh doanh có điều kiện về ANTT và PCCC trên địa bàn 11 thôn',
         type: 'Thường xuyên',
         domainId: 'dom_cstt',
         domainName: 'Lĩnh vực Cảnh sát trật tự',
@@ -138,16 +139,31 @@
         units: ['Tổ Địa bàn số 1', 'Tổ Địa bàn số 2'],
         staffMonitorIds: ['cb_07', 'cb_08'],
         staffMonitorNames: ['Nguyễn Thanh Tuấn', 'Nguyễn Duy Thành'],
+        assignedById: 'cb_01',
         assignedByName: 'Trưởng CAX Vũ Quang Dũng',
-        deadline: '2026-12-08',
+        deadline: '2026-12-12',
         status: 'in_progress',
-        progress: 65,
-        note: 'Tổ 1 đã kiểm tra 8/12 cơ sở tại thôn An Mỹ; Tổ 2 đang rà soát các cơ sở tại thôn Quan Đình và Cổ Đẳng.',
-        targetMetric: '100% cơ sở ký cam kết chấp hành quy định ANTT & PCCC'
+        progress: 67,
+        targetMetric: '100% cơ sở ký cam kết chấp hành quy định ANTT & PCCC',
+        note: 'Triển khai đồng bộ tại cả 2 tổ địa bàn.',
+        subItems: [
+          { id: 'sub_1', text: 'Rà soát, lập danh sách đầy đủ các cơ sở kinh doanh có điều kiện, nhà trọ, cơ sở sản xuất', done: true, doneBy: 'Phạm Đình Hiếu', doneAt: '05/12 14:20' },
+          { id: 'sub_2', text: 'Kiểm tra thực tế phương tiện PCCC tại chỗ và lối thoát nạn thứ 2', done: true, doneBy: 'Lê Hoàng Hiệp', doneAt: '06/12 09:15' },
+          { id: 'sub_3', text: 'Tổ chức ký cam kết bảo đảm ANTT, PCCC và tổng hợp báo cáo về Tổ Tham mưu', done: false, doneBy: '', doneAt: '' }
+        ],
+        officerReports: {
+          cb_13: { status: 'completed', resultText: 'Đã kiểm tra xong 12/12 cơ sở tại thôn An Mỹ, lập biên bản và ký cam kết 100%.', verifiedByCommander: true, verifiedAt: '06/12 10:00' },
+          cb_17: { status: 'in_progress', resultText: 'Đã kiểm tra 7/9 cơ sở tại thôn Quan Đình, còn 02 hộ đi vắng hẹn chiều nay.', verifiedByCommander: false, verifiedAt: '' },
+          cb_22: { status: 'pending', resultText: '', verifiedByCommander: false, verifiedAt: '' }
+        },
+        comments: [
+          { id: 'cmt_1', authorId: 'cb_17', authorName: 'Lê Hoàng Hiệp (CSKV)', type: 'Giải trình tiến độ', text: 'Có 02 chủ cơ sở tại thôn Quan Đình đang đi làm ăn xa, báo cáo xin gia hạn đến 17h00 ngày mai để làm việc trực tiếp.', createdAt: '06/12 09:30' },
+          { id: 'cmt_2', authorId: 'cb_05', authorName: 'Thiếu tá Nguyễn Tri Toản', type: 'Ý kiến chỉ huy', text: 'Nhất trí, đồng chí Hiệp chủ động liên hệ qua điện thoại đặt lịch làm việc dứt điểm trong ngày mai.', createdAt: '06/12 10:05' }
+        ]
       },
       {
-        id: 'task_v2_2',
-        title: 'Gọi hỏi, răn đe đối tượng hình sự, ma túy và thanh thiếu niên có nguy cơ vi phạm pháp luật',
+        id: 'task_v3_2',
+        title: 'Gọi hỏi, răn đe đối tượng hình sự, ma túy và thanh thiếu niên nguy cơ vi phạm pháp luật',
         type: 'Đột xuất / Vụ việc',
         domainId: 'dom_pctp',
         domainName: 'Công tác Phòng chống tội phạm',
@@ -155,60 +171,123 @@
         domainCommanderName: 'Trung tá Đinh Văn Nghị',
         areaCommanderIds: ['cb_02', 'cb_03'],
         areaCommanderNames: ['Trung tá Lê Thành Công', 'Trung tá Đinh Văn Nghị'],
-        assigneeIds: ['cb_11', 'cb_18', 'cb_20', 'cb_21'],
-        assigneeNames: ['Nguyễn Văn Giang', 'Nguyễn Tiến Hoằng', 'Hoàng Văn Hoan', 'Nguyễn Đức Lập'],
+        assigneeIds: ['cb_11', 'cb_18', 'cb_20'],
+        assigneeNames: ['Nguyễn Văn Giang', 'Nguyễn Tiến Hoằng', 'Hoàng Văn Hoan'],
         units: ['Tổ Địa bàn số 1', 'Tổ Địa bàn số 2'],
         staffMonitorIds: ['cb_10'],
         staffMonitorNames: ['Nguyễn Đức Hùng'],
-        assignedByName: 'Trung tá Đinh Văn Nghị',
-        deadline: '2026-12-05',
-        status: 'in_progress',
-        progress: 80,
-        note: 'Đã gọi hỏi 09 lượt đối tượng diện quản lý tại 2 tổ địa bàn, lập hồ sơ đưa vào diện theo dõi chặt.',
-        targetMetric: 'Quản lý chặt 100% diện đối tượng trên 11 thôn'
-      },
-      {
-        id: 'task_v2_3',
-        title: 'Cao điểm cấp Căn cước, kích hoạt định danh điện tử mức 2 và làm sạch dữ liệu dân cư',
-        type: 'Chỉ tiêu tháng',
-        domainId: 'dom_cskv',
-        domainName: 'Lĩnh vực Cảnh sát khu vực',
-        domainCommanderId: 'cb_06',
-        domainCommanderName: 'Đại úy Nguyễn Duy Đạt',
-        areaCommanderIds: ['cb_06', 'cb_05'],
-        areaCommanderNames: ['Đại úy Nguyễn Duy Đạt', 'Thiếu tá Nguyễn Tri Toản'],
-        assigneeIds: ['cb_14', 'cb_19'],
-        assigneeNames: ['Phạm Tuấn Hùng', 'Đinh Đăng Tiệp'],
-        units: ['Tổ Địa bàn số 1', 'Tổ Địa bàn số 2'],
-        staffMonitorIds: ['cb_08', 'cb_09'],
-        staffMonitorNames: ['Nguyễn Duy Thành', 'Trần Văn Mạnh'],
-        assignedByName: 'Đại úy Nguyễn Duy Đạt',
+        assignedById: 'cb_01',
+        assignedByName: 'Trưởng CAX Vũ Quang Dũng',
         deadline: '2026-12-10',
-        status: 'pending',
-        progress: 40,
-        note: 'Đang rà soát danh sách công dân đủ điều kiện chưa kích hoạt định danh mức 2 tại thôn Trung Thượng và Bất Nạo.',
-        targetMetric: 'Hoàn thành 100% chỉ tiêu Công an tỉnh giao'
+        status: 'in_progress',
+        progress: 50,
+        targetMetric: 'Gọi hỏi, cảm hóa giáo dục 100% đối tượng trong diện quản lý',
+        note: 'Phối hợp chặt chẽ giữa Tổ PCTP và CSKV các thôn.',
+        subItems: [
+          { id: 'sub_21', text: 'Lập danh sách đối tượng hình sự, ma túy, thanh thiếu niên hư cần gọi hỏi răn đe', done: true, doneBy: 'Nguyễn Văn Giang', doneAt: '05/12 16:00' },
+          { id: 'sub_22', text: 'Tổ chức gọi hỏi, viết cam kết không vi phạm pháp luật tại trụ sở Công an xã', done: false, doneBy: '', doneAt: '' }
+        ],
+        officerReports: {
+          cb_11: { status: 'completed', resultText: 'Đã gọi hỏi 04 đối tượng tại thôn Minh Thắng, 100% viết cam kết.', verifiedByCommander: true, verifiedAt: '06/12 11:20' },
+          cb_18: { status: 'in_progress', resultText: 'Đã gọi hỏi 03/05 đối tượng tại thôn Bất Nạo.', verifiedByCommander: false, verifiedAt: '' },
+          cb_20: { status: 'pending', resultText: '', verifiedByCommander: false, verifiedAt: '' }
+        },
+        comments: []
       }
     ];
 
-    const INITIAL_DUTY_SCHEDULES = [
+    // Dữ liệu Lịch trực cả tuần mẫu (7 ngày: Thứ Hai -> Chủ Nhật)
+    const INITIAL_WEEKLY_DUTY = {
+      weekLabel: 'Tuần từ ngày 07/12/2026 đến ngày 13/12/2026',
+      days: [
+        {
+          id: 'day_1',
+          dayName: 'Thứ Hai',
+          date: '07/12/2026',
+          commanderDuty: 'Trưởng CAX Vũ Quang Dũng',
+          deskDuty: 'Trần Văn Mạnh (Trực ban hình sự)',
+          afterHoursDuty: 'Nguyễn Văn Giang, Lê Hoàng Hiệp, Nguyễn Đức Lập',
+          citizenReception: 'Nguyễn Duy Thành (Tổ Tham mưu) & Phạm Tuấn Hùng (Căn cước/Cư trú)'
+        },
+        {
+          id: 'day_2',
+          dayName: 'Thứ Ba',
+          date: '08/12/2026',
+          commanderDuty: 'Trung tá Lê Thành Công (Phó Trưởng CAX)',
+          deskDuty: 'Nguyễn Thanh Tuấn (Trực ban hình sự)',
+          afterHoursDuty: 'Nguyễn Thế Tú, Nguyễn Tiến Hoằng, Vũ Đình Long',
+          citizenReception: 'Nguyễn Đức Hùng (Tổ Tham mưu) & Đinh Đăng Tiệp (Căn cước/Định danh)'
+        },
+        {
+          id: 'day_3',
+          dayName: 'Thứ Tư',
+          date: '09/12/2026',
+          commanderDuty: 'Trung tá Đinh Văn Nghị (Phó Trưởng CAX)',
+          deskDuty: 'Nguyễn Duy Thành (Trực ban hình sự)',
+          afterHoursDuty: 'Phạm Đình Hiếu, Hoàng Văn Hoan, Trần Trọng Hiếu',
+          citizenReception: 'Trần Văn Mạnh (Tổ Tham mưu) & Phạm Tuấn Hùng (Đăng ký xe)'
+        },
+        {
+          id: 'day_4',
+          dayName: 'Thứ Năm',
+          date: '10/12/2026',
+          commanderDuty: 'Thiếu tá Dương Thanh Tân (Phó Trưởng CAX)',
+          deskDuty: 'Nguyễn Đức Hùng (Trực ban hình sự)',
+          afterHoursDuty: 'Phạm Tuấn Hùng, Lê Hoàng Hiệp, Nguyễn Văn Giang',
+          citizenReception: 'Nguyễn Thanh Tuấn (Tổ Tham mưu) & Đinh Đăng Tiệp (Căn cước/Cư trú)'
+        },
+        {
+          id: 'day_5',
+          dayName: 'Thứ Sáu',
+          date: '11/12/2026',
+          commanderDuty: 'Thiếu tá Nguyễn Tri Toản (Phó Trưởng CAX)',
+          deskDuty: 'Trần Văn Mạnh (Trực ban hình sự)',
+          afterHoursDuty: 'Nguyễn Tiến Hoàng, Nguyễn Tiến Hoằng, Nguyễn Đức Lập',
+          citizenReception: 'Nguyễn Duy Thành (Tổ Tham mưu) & Phạm Tuấn Hùng (Căn cước/Cư trú)'
+        },
+        {
+          id: 'day_6',
+          dayName: 'Thứ Bảy',
+          date: '12/12/2026',
+          commanderDuty: 'Đại úy Nguyễn Duy Đạt (Phó Trưởng CAX)',
+          deskDuty: 'Nguyễn Thanh Tuấn (Trực ban hình sự)',
+          afterHoursDuty: 'Nguyễn Đình Đạo, Hoàng Văn Hoan, Vũ Đình Long',
+          citizenReception: 'Nguyễn Đức Hùng (Trực tiếp nhận tin báo & giải quyết TTHC)'
+        },
+        {
+          id: 'day_7',
+          dayName: 'Chủ Nhật',
+          date: '13/12/2026',
+          commanderDuty: 'Trưởng CAX Vũ Quang Dũng',
+          deskDuty: 'Nguyễn Duy Thành (Trực ban hình sự)',
+          afterHoursDuty: 'Nguyễn Văn Giang, Trần Trọng Hiếu, Nguyễn Tiến Hoàng',
+          citizenReception: 'Trần Văn Mạnh (Trực tiếp nhận tin báo & giải quyết TTHC)'
+        }
+      ]
+    };
+
+    const INITIAL_NOTIFICATIONS = [
       {
-        id: 'duty_1',
-        date: '2026-12-01',
-        dayName: 'Thứ Ba',
-        commander: 'Trung tá Đinh Văn Nghị (Phó Trưởng CAX)',
-        dutyTeam: 'Trần Văn Mạnh (Trực ban) + Nguyễn Thế Tú + Hoàng Văn Hoan',
-        citizenReception: 'Nguyễn Đức Hùng (Tổ Tham mưu) & Đinh Đăng Tiệp (Căn cước/Định danh)',
-        patrolTeam: 'Nguyễn Tiến Hoàng, Nguyễn Đức Lập, Trần Trọng Hiếu (Tuần tra khép kín địa bàn)'
+        id: 'notif_1',
+        type: 'assign',
+        title: 'Trưởng CAX giao nhiệm vụ mới',
+        message: 'Trưởng CAX Vũ Quang Dũng đã giao nhiệm vụ: "Tổng kiểm tra, rà soát cơ sở kinh doanh có điều kiện về ANTT và PCCC".',
+        fromName: 'Trưởng CAX Vũ Quang Dũng',
+        targetIds: ['cb_02', 'cb_03', 'cb_05', 'cb_06', 'cb_07', 'cb_08', 'cb_13', 'cb_17', 'cb_22'],
+        readBy: [],
+        taskId: 'task_v3_1',
+        createdAt: '06/12/2026 08:30'
       },
       {
-        id: 'duty_2',
-        date: '2026-12-02',
-        dayName: 'Thứ Tư',
-        commander: 'Thiếu tá Dương Thanh Tân (Phó Trưởng CAX)',
-        dutyTeam: 'Nguyễn Duy Thành (Trực ban) + Nguyễn Đình Đạo + Đinh Đăng Tiệp',
-        citizenReception: 'Nguyễn Thanh Tuấn (Tổ Tham mưu) & Phạm Tuấn Hùng (Đăng ký phương tiện)',
-        patrolTeam: 'Phạm Đình Hiếu, Lê Hoàng Hiệp, Nguyễn Tiến Hoằng'
+        id: 'notif_2',
+        type: 'report',
+        title: 'Báo cáo kết quả thực hiện nhiệm vụ',
+        message: 'Đ/c Phạm Đình Hiếu đã báo cáo hoàn thành phần việc được giao trong nhiệm vụ Tổng kiểm tra cơ sở kinh doanh có điều kiện.',
+        fromName: 'Phạm Đình Hiếu',
+        targetIds: ['cb_01', 'cb_05', 'cb_02', 'cb_06'],
+        readBy: [],
+        taskId: 'task_v3_1',
+        createdAt: '06/12/2026 09:50'
       }
     ];
 
@@ -222,22 +301,21 @@
 
       const [fbConfig, setFbConfig] = useState(() => {
         try {
-          const saved = localStorage.getItem('cax_tantien_fb_config_v2');
+          const saved = localStorage.getItem('cax_tantien_fb_config_v3');
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (parsed && parsed.apiKey && parsed.apiKey !== 'YOUR_API_KEY') return parsed;
+            if (parsed && parsed.apiKey) return parsed;
           }
           return DEFAULT_FIREBASE_CONFIG;
         } catch {
           return DEFAULT_FIREBASE_CONFIG;
         }
       });
-      const [showFbModal, setShowFbModal] = useState(false);
-      const [fbInputText, setFbInputText] = useState('');
       const [dbInstance, setDbInstance] = useState(null);
       const [isCloudConnected, setIsCloudConnected] = useState(false);
       const [cloudStatusMsg, setCloudStatusMsg] = useState('Đang kết nối máy chủ đồng bộ...');
 
+      // Dữ liệu đồng bộ
       const [staffPins, setStaffPins] = useState(() => {
         try {
           const saved = localStorage.getItem('cax_tantien_pins');
@@ -249,31 +327,53 @@
 
       const [tasks, setTasks] = useState(() => {
         try {
-          const saved = localStorage.getItem('cax_tantien_tasks_v2');
+          const saved = localStorage.getItem('cax_tantien_tasks_v3');
           return saved ? JSON.parse(saved) : INITIAL_TASKS;
         } catch {
           return INITIAL_TASKS;
         }
       });
 
-      const [duties, setDuties] = useState(() => {
+      const [weeklyDuty, setWeeklyDuty] = useState(() => {
         try {
-          const saved = localStorage.getItem('cax_tantien_duties');
-          return saved ? JSON.parse(saved) : INITIAL_DUTY_SCHEDULES;
+          const saved = localStorage.getItem('cax_tantien_weekly_duty_v3');
+          return saved ? JSON.parse(saved) : INITIAL_WEEKLY_DUTY;
         } catch {
-          return INITIAL_DUTY_SCHEDULES;
+          return INITIAL_WEEKLY_DUTY;
+        }
+      });
+
+      // Danh sách ID cán bộ được Trưởng CAX cấp quyền chỉnh sửa Lịch trực tuần
+      const [dutyEditors, setDutyEditors] = useState(() => {
+        try {
+          const saved = localStorage.getItem('cax_tantien_duty_editors_v3');
+          return saved ? JSON.parse(saved) : ['cb_04', 'cb_07', 'cb_08'];
+        } catch {
+          return ['cb_04', 'cb_07', 'cb_08'];
+        }
+      });
+
+      const [notifications, setNotifications] = useState(() => {
+        try {
+          const saved = localStorage.getItem('cax_tantien_notifs_v3');
+          return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
+        } catch {
+          return INITIAL_NOTIFICATIONS;
         }
       });
 
       const [activeTab, setActiveTab] = useState('dashboard');
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [showNotifPanel, setShowNotifPanel] = useState(false);
+
+      // Bộ lọc
       const [searchQuery, setSearchQuery] = useState('');
       const [unitFilter, setUnitFilter] = useState('Tất cả');
       const [domainFilter, setDomainFilter] = useState('Tất cả');
       const [statusFilter, setStatusFilter] = useState('Tất cả');
       const [myTasksOnly, setMyTasksOnly] = useState(false);
 
-      // Modal đổi mã PIN
+      // Modal đổi PIN
       const [showPinModal, setShowPinModal] = useState(false);
       const [oldPin, setOldPin] = useState('');
       const [newPin, setNewPin] = useState('');
@@ -281,8 +381,9 @@
       const [showModalPins, setShowModalPins] = useState(false);
       const [pinModalMsg, setPinModalMsg] = useState({ type: '', text: '' });
 
-      // Modal giao việc mới
+      // Modal giao việc mới (có Checklist đầu việc cụ thể)
       const [showTaskModal, setShowTaskModal] = useState(false);
+      const [newSubItemText, setNewSubItemText] = useState('');
       const [taskForm, setTaskForm] = useState({
         title: '',
         type: 'Thường xuyên',
@@ -291,39 +392,47 @@
         areaCommanderIds: ['cb_02', 'cb_03'],
         assigneeIds: [],
         staffMonitorIds: ['cb_07'],
-        deadline: '2026-12-08',
+        deadline: '2026-12-15',
         targetMetric: '',
-        note: ''
+        note: '',
+        subItems: []
       });
 
-      const [editingTask, setEditingTask] = useState(null);
+      // Modal chi tiết / Báo cáo cá nhân / Ý kiến giải trình / Chỉ huy xác nhận
+      const [detailTaskId, setDetailTaskId] = useState(null);
+      const [myReportStatus, setMyReportStatus] = useState('in_progress');
+      const [myReportText, setMyReportText] = useState('');
+      const [commentType, setCommentType] = useState('Ý kiến tham gia');
+      const [commentText, setCommentText] = useState('');
+      const [newSubItemInDetail, setNewSubItemInDetail] = useState('');
 
-      // Modal thêm lịch trực
-      const [showDutyModal, setShowDutyModal] = useState(false);
-      const [newDuty, setNewDuty] = useState({
-        date: '2026-12-03',
-        dayName: 'Thứ Năm',
-        commander: 'Thiếu tá Nguyễn Tri Toản (Phó Trưởng CAX)',
-        dutyTeam: '',
-        citizenReception: '',
-        patrolTeam: ''
-      });
+      // Modal chỉnh sửa Lịch trực cả tuần & Cấp quyền lịch trực
+      const [isEditingWeeklyDuty, setIsEditingWeeklyDuty] = useState(false);
+      const [draftWeeklyDuty, setDraftWeeklyDuty] = useState(INITIAL_WEEKLY_DUTY);
+      const [showDutyPermModal, setShowDutyPermModal] = useState(false);
 
+      const getNowStr = () => {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      };
+
+      // Kết nối Firebase Firestore
       useEffect(() => {
         const initCloud = () => {
-          if (!window.FirebaseSDK || !fbConfig || !fbConfig.apiKey || fbConfig.apiKey === 'YOUR_API_KEY') {
+          if (!window.FirebaseSDK || !fbConfig || !fbConfig.apiKey) {
             setCloudStatusMsg('Chưa cấu hình Firebase');
             return;
           }
           try {
             const { initializeApp, getAuth, signInAnonymously, onAuthStateChanged, getFirestore, collection, doc, onSnapshot } = window.FirebaseSDK;
-            const app = initializeApp(fbConfig, 'cax_tantien_v2_' + Date.now());
+            const app = initializeApp(fbConfig, 'cax_tantien_v3_' + Date.now());
             const auth = getAuth(app);
             const db = getFirestore(app);
             setDbInstance(db);
 
             signInAnonymously(auth).catch((err) => {
-              console.error('Lỗi đăng nhập ẩn danh Firebase:', err);
+              console.error(err);
               setCloudStatusMsg('Chưa bật Anonymous trên Firebase Console');
             });
 
@@ -338,31 +447,43 @@
                   setStaffPins(data);
                   localStorage.setItem('cax_tantien_pins', JSON.stringify(data));
                 }
-              }, (err) => {
-                console.error('Lỗi đọc Firestore:', err);
-                setCloudStatusMsg('Lỗi quyền đọc Firestore (Kiểm tra Rules)');
               });
 
-              onSnapshot(collection(db, 'cax_tantien_tasks_v2'), (snapshot) => {
-                if (!snapshot.empty) {
-                  const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-                  setTasks(list);
-                  localStorage.setItem('cax_tantien_tasks_v2', JSON.stringify(list));
+              onSnapshot(doc(db, 'cax_tantien_data', 'weekly_duty_v3'), (snap) => {
+                if (snap.exists() && snap.data().schedule) {
+                  setWeeklyDuty(snap.data().schedule);
+                  localStorage.setItem('cax_tantien_weekly_duty_v3', JSON.stringify(snap.data().schedule));
                 }
               });
 
-              onSnapshot(collection(db, 'cax_tantien_duties'), (snapshot) => {
+              onSnapshot(doc(db, 'cax_tantien_data', 'duty_permissions_v3'), (snap) => {
+                if (snap.exists() && Array.isArray(snap.data().editors)) {
+                  setDutyEditors(snap.data().editors);
+                  localStorage.setItem('cax_tantien_duty_editors_v3', JSON.stringify(snap.data().editors));
+                }
+              });
+
+              onSnapshot(collection(db, 'cax_tantien_tasks_v3'), (snapshot) => {
                 if (!snapshot.empty) {
-                  const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-                  list.sort((a, b) => a.date.localeCompare(b.date));
-                  setDuties(list);
-                  localStorage.setItem('cax_tantien_duties', JSON.stringify(list));
+                  const list = snapshot.docs.map((d) => ({ ...d.data(), firestoreId: d.id }));
+                  list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                  setTasks(list);
+                  localStorage.setItem('cax_tantien_tasks_v3', JSON.stringify(list));
+                }
+              });
+
+              onSnapshot(collection(db, 'cax_tantien_notifs_v3'), (snapshot) => {
+                if (!snapshot.empty) {
+                  const list = snapshot.docs.map((d) => ({ ...d.data(), firestoreId: d.id }));
+                  list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                  setNotifications(list);
+                  localStorage.setItem('cax_tantien_notifs_v3', JSON.stringify(list));
                 }
               });
             });
           } catch (err) {
-            console.error('Lỗi kết nối Firebase:', err);
-            setCloudStatusMsg('Lỗi khởi tạo Firebase');
+            console.error(err);
+            setCloudStatusMsg('Lỗi kết nối Firebase');
           }
         };
 
@@ -374,32 +495,66 @@
         }
       }, [fbConfig]);
 
-      const handleSaveFirebaseConfig = (e) => {
-        e.preventDefault();
-        try {
-          let raw = fbInputText.trim();
-          const startIdx = raw.indexOf('{');
-          const endIdx = raw.lastIndexOf('}');
-          if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
-            alert('Vui lòng dán đoạn mã có chứa dấu ngoặc nhọn { ... }!');
-            return;
+      // Hàm đẩy thông báo đồng bộ 2 chiều
+      const pushNotification = async ({ type, title, message, targetIds, taskId }) => {
+        const uniqueTargets = Array.from(new Set(targetIds)).filter((id) => id && id !== currentUser?.id);
+        if (uniqueTargets.length === 0) return;
+
+        const notifObj = {
+          id: 'notif_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          type,
+          title,
+          message,
+          fromId: currentUser.id,
+          fromName: `${currentUser.rank} ${currentUser.name}`,
+          targetIds: uniqueTargets,
+          readBy: [],
+          taskId: taskId || '',
+          createdAt: getNowStr(),
+          createdAtMs: Date.now()
+        };
+
+        const updated = [notifObj, ...notifications];
+        setNotifications(updated);
+        localStorage.setItem('cax_tantien_notifs_v3', JSON.stringify(updated));
+
+        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+          try {
+            const { doc, setDoc } = window.FirebaseSDK;
+            await setDoc(doc(dbInstance, 'cax_tantien_notifs_v3', notifObj.id), notifObj);
+          } catch (err) {
+            console.error(err);
           }
-          let cleaned = raw.slice(startIdx, endIdx + 1)
-            .replace(/[“”]/g, '"')
-            .replace(/[‘’]/g, "'")
-            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-            .replace(/,\s*}/g, '}');
-          const parsed = JSON.parse(cleaned);
-          if (!parsed.apiKey || !parsed.projectId) {
-            alert('Thiếu apiKey hoặc projectId. Vui lòng kiểm tra lại!');
-            return;
+        }
+      };
+
+      const markAllNotifsRead = async () => {
+        if (!currentUser) return;
+        const updated = notifications.map((n) => {
+          if ((n.targetIds || []).includes(currentUser.id) && !(n.readBy || []).includes(currentUser.id)) {
+            const nextReadBy = [...(n.readBy || []), currentUser.id];
+            if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+              const { doc, updateDoc } = window.FirebaseSDK;
+              updateDoc(doc(dbInstance, 'cax_tantien_notifs_v3', n.id), { readBy: nextReadBy }).catch(() => {});
+            }
+            return { ...n, readBy: nextReadBy };
           }
-          localStorage.setItem('cax_tantien_fb_config_v2', JSON.stringify(parsed));
-          setFbConfig(parsed);
-          setShowFbModal(false);
-          alert('Đã lưu cấu hình đồng bộ trực tuyến thành công!');
-        } catch (err) {
-          alert('Định dạng mã chưa chuẩn: ' + err.message);
+          return n;
+        });
+        setNotifications(updated);
+        localStorage.setItem('cax_tantien_notifs_v3', JSON.stringify(updated));
+      };
+
+      const saveTaskToStoreAndCloud = async (updatedTask, nextTasksList) => {
+        setTasks(nextTasksList);
+        localStorage.setItem('cax_tantien_tasks_v3', JSON.stringify(nextTasksList));
+        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+          try {
+            const { doc, setDoc } = window.FirebaseSDK;
+            await setDoc(doc(dbInstance, 'cax_tantien_tasks_v3', updatedTask.id), updatedTask, { merge: true });
+          } catch (err) {
+            console.error(err);
+          }
         }
       };
 
@@ -499,6 +654,28 @@
         });
       };
 
+      // Thêm đầu việc con trong form giao việc mới
+      const handleAddFormSubItem = () => {
+        const txt = newSubItemText.trim();
+        if (!txt) return;
+        setTaskForm({
+          ...taskForm,
+          subItems: [
+            ...taskForm.subItems,
+            { id: 'sub_' + Date.now() + '_' + Math.random(), text: txt, done: false, doneBy: '', doneAt: '' }
+          ]
+        });
+        setNewSubItemText('');
+      };
+
+      const handleRemoveFormSubItem = (subId) => {
+        setTaskForm({
+          ...taskForm,
+          subItems: taskForm.subItems.filter((item) => item.id !== subId)
+        });
+      };
+
+      // Tạo nhiệm vụ mới + Gửi thông báo cho Phó CAX, CBCS thực hiện, Tổ Tham mưu
       const handleAddTask = async (e) => {
         e.preventDefault();
         if (taskForm.assigneeIds.length === 0) {
@@ -508,15 +685,28 @@
 
         const domainObj = WORK_DOMAINS.find((d) => d.id === taskForm.domainId) || WORK_DOMAINS[0];
         const domainCmd = STAFF_LIST.find((s) => s.id === taskForm.domainCommanderId) || STAFF_LIST[0];
-
         const areaCmdList = STAFF_LIST.filter((s) => taskForm.areaCommanderIds.includes(s.id));
         const assigneeList = STAFF_LIST.filter((s) => taskForm.assigneeIds.includes(s.id));
         const staffMonitorList = STAFF_LIST.filter((s) => taskForm.staffMonitorIds.includes(s.id));
-
         const involvedUnits = Array.from(new Set(assigneeList.map((s) => s.unit)));
 
+        const initialOfficerReports = {};
+        assigneeList.forEach((s) => {
+          initialOfficerReports[s.id] = {
+            status: 'pending',
+            resultText: '',
+            verifiedByCommander: false,
+            verifiedAt: ''
+          };
+        });
+
+        const finalSubItems = taskForm.subItems.length > 0
+          ? taskForm.subItems
+          : [{ id: 'sub_' + Date.now(), text: taskForm.title, done: false, doneBy: '', doneAt: '' }];
+
         const taskObj = {
-          id: 'task_v2_' + Date.now(),
+          id: 'task_v3_' + Date.now(),
+          createdAtMs: Date.now(),
           title: taskForm.title,
           type: taskForm.type,
           domainId: domainObj.id,
@@ -530,27 +720,36 @@
           units: involvedUnits,
           staffMonitorIds: staffMonitorList.map((s) => s.id),
           staffMonitorNames: staffMonitorList.map((s) => s.name),
+          assignedById: currentUser.id,
           assignedByName: `${currentUser.rank} ${currentUser.name}`,
           deadline: taskForm.deadline,
           status: 'pending',
           progress: 0,
-          note: taskForm.note || 'Mới giao nhiệm vụ.',
-          targetMetric: taskForm.targetMetric || 'Hoàn thành đúng tiến độ'
+          note: taskForm.note || 'Triển khai thực hiện đúng tiến độ.',
+          targetMetric: taskForm.targetMetric || 'Hoàn thành 100% nội dung đề ra',
+          subItems: finalSubItems,
+          officerReports: initialOfficerReports,
+          comments: []
         };
 
         const updated = [taskObj, ...tasks];
-        setTasks(updated);
-        localStorage.setItem('cax_tantien_tasks_v2', JSON.stringify(updated));
+        await saveTaskToStoreAndCloud(taskObj, updated);
 
-        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
-          try {
-            const { collection, addDoc, serverTimestamp } = window.FirebaseSDK;
-            const { id, ...payload } = taskObj;
-            await addDoc(collection(dbInstance, 'cax_tantien_tasks_v2'), { ...payload, createdAt: serverTimestamp() });
-          } catch (err) {
-            console.error(err);
-          }
-        }
+        // Thông báo cho tất cả Phó CAX liên quan, CBCS thực hiện và Tổ Tham mưu
+        const allRecipients = [
+          taskObj.domainCommanderId,
+          ...taskObj.areaCommanderIds,
+          ...taskObj.assigneeIds,
+          ...taskObj.staffMonitorIds
+        ];
+
+        await pushNotification({
+          type: 'assign',
+          title: `${currentUser.rank} ${currentUser.name} giao nhiệm vụ mới`,
+          message: `Nhiệm vụ: "${taskObj.title}" (${finalSubItems.length} đầu việc cụ thể, hạn ${taskObj.deadline}).`,
+          targetIds: allRecipients,
+          taskId: taskObj.id
+        });
 
         setShowTaskModal(false);
         setTaskForm({
@@ -561,76 +760,255 @@
           areaCommanderIds: ['cb_02', 'cb_03'],
           assigneeIds: [],
           staffMonitorIds: ['cb_07'],
-          deadline: '2026-12-08',
+          deadline: '2026-12-15',
           targetMetric: '',
-          note: ''
+          note: '',
+          subItems: []
         });
       };
 
-      const handleUpdateTask = async (e) => {
-        e.preventDefault();
-        if (!editingTask) return;
-        const updated = tasks.map((t) => (t.id === editingTask.id ? editingTask : t));
-        setTasks(updated);
-        localStorage.setItem('cax_tantien_tasks_v2', JSON.stringify(updated));
+      // Tích hoàn thành / bỏ tích từng đầu việc cụ thể trong nhóm công việc
+      const handleToggleSubItem = async (task, subItemId) => {
+        const nextSubItems = (task.subItems || []).map((item) => {
+          if (item.id !== subItemId) return item;
+          const nextDone = !item.done;
+          return {
+            ...item,
+            done: nextDone,
+            doneBy: nextDone ? `${currentUser.name}` : '',
+            doneAt: nextDone ? getNowStr() : ''
+          };
+        });
 
-        if (isCloudConnected && dbInstance && window.FirebaseSDK && !editingTask.id.startsWith('task_v2_')) {
-          try {
-            const { doc, updateDoc } = window.FirebaseSDK;
-            await updateDoc(doc(dbInstance, 'cax_tantien_tasks_v2', editingTask.id), {
-              status: editingTask.status,
-              progress: Number(editingTask.progress),
-              note: editingTask.note
-            });
-          } catch (err) {
-            console.error(err);
-          }
+        const doneCount = nextSubItems.filter((i) => i.done).length;
+        const totalCount = nextSubItems.length || 1;
+        const nextProgress = Math.round((doneCount / totalCount) * 100);
+        const nextStatus = nextProgress === 100 ? 'completed' : nextProgress > 0 ? 'in_progress' : 'pending';
+
+        const updatedTask = {
+          ...task,
+          subItems: nextSubItems,
+          progress: nextProgress,
+          status: nextStatus
+        };
+
+        const nextTasks = tasks.map((t) => (t.id === task.id ? updatedTask : t));
+        await saveTaskToStoreAndCloud(updatedTask, nextTasks);
+
+        // Nếu toàn bộ đầu việc được tích xong, báo về cho Trưởng CAX & Chỉ huy lĩnh vực
+        if (nextProgress === 100 && currentUser.id !== 'cb_01') {
+          await pushNotification({
+            type: 'report',
+            title: 'Hoàn thành toàn bộ đầu việc được giao',
+            message: `Đ/c ${currentUser.name} đã tích hoàn thành đầu việc cuối cùng của nhiệm vụ "${task.title}".`,
+            targetIds: ['cb_01', task.assignedById, task.domainCommanderId],
+            taskId: task.id
+          });
         }
-        setEditingTask(null);
+      };
+
+      // Thêm đầu việc con mới ngay trong cửa sổ chi tiết
+      const handleAddDetailSubItem = async (task) => {
+        const txt = newSubItemInDetail.trim();
+        if (!txt) return;
+        const nextSubItems = [
+          ...(task.subItems || []),
+          { id: 'sub_' + Date.now(), text: txt, done: false, doneBy: '', doneAt: '' }
+        ];
+        const doneCount = nextSubItems.filter((i) => i.done).length;
+        const nextProgress = Math.round((doneCount / nextSubItems.length) * 100);
+        const updatedTask = {
+          ...task,
+          subItems: nextSubItems,
+          progress: nextProgress,
+          status: nextProgress === 100 ? 'completed' : nextProgress > 0 ? 'in_progress' : 'pending'
+        };
+        const nextTasks = tasks.map((t) => (t.id === task.id ? updatedTask : t));
+        await saveTaskToStoreAndCloud(updatedTask, nextTasks);
+        setNewSubItemInDetail('');
+      };
+
+      // Cán bộ báo cáo kết quả cá nhân -> Thông báo về cho Trưởng CAX & Chỉ huy
+      const handleSubmitOfficerReport = async (e, task) => {
+        e.preventDefault();
+        if (!myReportText.trim()) return;
+
+        const nextReports = {
+          ...(task.officerReports || {}),
+          [currentUser.id]: {
+            status: myReportStatus,
+            resultText: myReportText.trim(),
+            updatedAt: getNowStr(),
+            verifiedByCommander: false,
+            verifiedAt: ''
+          }
+        };
+
+        // Tính lại tiến độ nếu tất cả CBCS đã báo cáo hoàn thành
+        const assignees = task.assigneeIds || [];
+        const completedOfficers = assignees.filter((id) => nextReports[id]?.status === 'completed').length;
+        let nextProgress = task.progress;
+        if (assignees.length > 0 && completedOfficers === assignees.length) {
+          nextProgress = 100;
+        } else if (assignees.length > 0 && completedOfficers > 0) {
+          const officerPct = Math.round((completedOfficers / assignees.length) * 100);
+          nextProgress = Math.max(task.progress, officerPct);
+        }
+
+        const updatedTask = {
+          ...task,
+          officerReports: nextReports,
+          progress: nextProgress,
+          status: nextProgress === 100 ? 'completed' : 'in_progress',
+          note: `${currentUser.name} (${getNowStr()}): ${myReportText.trim()}`
+        };
+
+        const nextTasks = tasks.map((t) => (t.id === task.id ? updatedTask : t));
+        await saveTaskToStoreAndCloud(updatedTask, nextTasks);
+
+        // Thông báo ngược lại cho Trưởng CAX (cb_01) và các Chỉ huy phụ trách
+        await pushNotification({
+          type: 'report',
+          title: `${currentUser.rank} ${currentUser.name} báo cáo kết quả`,
+          message: `Báo cáo nhiệm vụ "${task.title}" (${myReportStatus === 'completed' ? 'Hoàn thành' : 'Đang thực hiện'}): ${myReportText.trim()}`,
+          targetIds: ['cb_01', task.assignedById, task.domainCommanderId, ...(task.areaCommanderIds || [])],
+          taskId: task.id
+        });
+
+        alert('Đã gửi báo cáo kết quả thực hiện và thông báo về Trưởng Công an xã & Chỉ huy phụ trách!');
+      };
+
+      // Chỉ huy ghi nhận kết quả báo cáo của từng CBCS
+      const handleVerifyOfficerReport = async (task, officerId) => {
+        if (currentUser.roleLevel > 2) return;
+        const currentRep = task.officerReports?.[officerId];
+        if (!currentRep) return;
+
+        const nextVerified = !currentRep.verifiedByCommander;
+        const nextReports = {
+          ...task.officerReports,
+          [officerId]: {
+            ...currentRep,
+            verifiedByCommander: nextVerified,
+            verifiedAt: nextVerified ? `${currentUser.rank} ${currentUser.name} ghi nhận lúc ${getNowStr()}` : ''
+          }
+        };
+
+        const updatedTask = { ...task, officerReports: nextReports };
+        const nextTasks = tasks.map((t) => (t.id === task.id ? updatedTask : t));
+        await saveTaskToStoreAndCloud(updatedTask, nextTasks);
+
+        if (nextVerified) {
+          await pushNotification({
+            type: 'verify',
+            title: 'Chỉ huy đã ghi nhận kết quả báo cáo',
+            message: `${currentUser.rank} ${currentUser.name} đã xác nhận kết quả báo cáo của bạn trong nhiệm vụ "${task.title}".`,
+            targetIds: [officerId],
+            taskId: task.id
+          });
+        }
+      };
+
+      // Gửi ý kiến tham gia hoặc giải trình
+      const handleAddComment = async (e, task) => {
+        e.preventDefault();
+        if (!commentText.trim()) return;
+
+        const newCmt = {
+          id: 'cmt_' + Date.now(),
+          authorId: currentUser.id,
+          authorName: `${currentUser.rank} ${currentUser.name}`,
+          type: commentType,
+          text: commentText.trim(),
+          createdAt: getNowStr()
+        };
+
+        const updatedTask = {
+          ...task,
+          comments: [...(task.comments || []), newCmt]
+        };
+
+        const nextTasks = tasks.map((t) => (t.id === task.id ? updatedTask : t));
+        await saveTaskToStoreAndCloud(updatedTask, nextTasks);
+
+        // Gửi thông báo cho Trưởng CAX, Phó CAX và các thành viên trong nhiệm vụ
+        const targets = currentUser.roleLevel === 3
+          ? ['cb_01', task.assignedById, task.domainCommanderId, ...(task.areaCommanderIds || [])]
+          : ['cb_01', ...(task.assigneeIds || []), ...(task.areaCommanderIds || [])];
+
+        await pushNotification({
+          type: 'comment',
+          title: `${commentType} từ ${currentUser.name}`,
+          message: `Trong nhiệm vụ "${task.title}": "${commentText.trim()}"`,
+          targetIds: targets,
+          taskId: task.id
+        });
+
+        setCommentText('');
       };
 
       const handleDeleteTask = async (taskId) => {
         if (currentUser?.roleLevel > 2) return;
         const updated = tasks.filter((t) => t.id !== taskId);
         setTasks(updated);
-        localStorage.setItem('cax_tantien_tasks_v2', JSON.stringify(updated));
-
-        if (isCloudConnected && dbInstance && window.FirebaseSDK && !taskId.startsWith('task_v2_')) {
-          try {
-            const { doc, deleteDoc } = window.FirebaseSDK;
-            await deleteDoc(doc(dbInstance, 'cax_tantien_tasks_v2', taskId));
-          } catch (err) {
-            console.error(err);
-          }
-        }
-      };
-
-      const handleAddDuty = async (e) => {
-        e.preventDefault();
-        const dutyObj = { id: 'duty_' + Date.now(), ...newDuty };
-        const updated = [...duties, dutyObj].sort((a, b) => a.date.localeCompare(b.date));
-        setDuties(updated);
-        localStorage.setItem('cax_tantien_duties', JSON.stringify(updated));
-
+        localStorage.setItem('cax_tantien_tasks_v3', JSON.stringify(updated));
         if (isCloudConnected && dbInstance && window.FirebaseSDK) {
           try {
-            const { collection, addDoc } = window.FirebaseSDK;
-            const { id, ...payload } = dutyObj;
-            await addDoc(collection(dbInstance, 'cax_tantien_duties'), payload);
+            const { doc, deleteDoc } = window.FirebaseSDK;
+            await deleteDoc(doc(dbInstance, 'cax_tantien_tasks_v3', taskId));
           } catch (err) {
             console.error(err);
           }
         }
-        setShowDutyModal(false);
-        setNewDuty({
-          date: '2026-12-04',
-          dayName: 'Thứ Sáu',
-          commander: 'Đại úy Nguyễn Duy Đạt (Phó Trưởng CAX)',
-          dutyTeam: '',
-          citizenReception: '',
-          patrolTeam: ''
-        });
       };
+
+      // Lưu lịch trực cả tuần
+      const handleSaveWeeklyDuty = async () => {
+        setWeeklyDuty(draftWeeklyDuty);
+        localStorage.setItem('cax_tantien_weekly_duty_v3', JSON.stringify(draftWeeklyDuty));
+        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+          try {
+            const { doc, setDoc } = window.FirebaseSDK;
+            await setDoc(doc(dbInstance, 'cax_tantien_data', 'weekly_duty_v3'), { schedule: draftWeeklyDuty });
+          } catch (err) {
+            console.error(err);
+          }
+        }
+        setIsEditingWeeklyDuty(false);
+        alert('Đã lưu và đồng bộ Lịch trực tuần cho toàn đơn vị!');
+      };
+
+      // Trưởng CAX cấp quyền chỉnh sửa lịch trực cho CBCS
+      const handleToggleDutyPermission = async (staffId) => {
+        if (currentUser?.role !== 'admin') return;
+        const nextEditors = toggleArrayItem(dutyEditors, staffId);
+        setDutyEditors(nextEditors);
+        localStorage.setItem('cax_tantien_duty_editors_v3', JSON.stringify(nextEditors));
+        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+          try {
+            const { doc, setDoc } = window.FirebaseSDK;
+            await setDoc(doc(dbInstance, 'cax_tantien_data', 'duty_permissions_v3'), { editors: nextEditors });
+          } catch (err) {
+            console.error(err);
+          }
+        }
+      };
+
+      const canEditDuty = useMemo(() => {
+        if (!currentUser) return false;
+        if (currentUser.role === 'admin') return true;
+        return dutyEditors.includes(currentUser.id);
+      }, [currentUser, dutyEditors]);
+
+      const myNotifications = useMemo(() => {
+        if (!currentUser) return [];
+        return notifications.filter((n) => (n.targetIds || []).includes(currentUser.id));
+      }, [notifications, currentUser]);
+
+      const unreadNotifCount = useMemo(() => {
+        if (!currentUser) return 0;
+        return myNotifications.filter((n) => !(n.readBy || []).includes(currentUser.id)).length;
+      }, [myNotifications, currentUser]);
 
       const isTaskRelatedToUser = (task, user) => {
         if (!user) return false;
@@ -642,6 +1020,21 @@
           (task.staffMonitorIds || []).includes(user.id)
         );
       };
+
+      // Thống kê tiến độ từng đồng chí trên toàn bộ công việc
+      const officerStats = useMemo(() => {
+        return STAFF_LIST.filter((s) => s.roleLevel === 3).map((s) => {
+          const assignedTasks = tasks.filter((t) => (t.assigneeIds || []).includes(s.id));
+          const completedCount = assignedTasks.filter((t) => t.officerReports?.[s.id]?.status === 'completed').length;
+          const verifiedCount = assignedTasks.filter((t) => t.officerReports?.[s.id]?.verifiedByCommander).length;
+          return {
+            ...s,
+            totalAssigned: assignedTasks.length,
+            completedCount,
+            verifiedCount
+          };
+        });
+      }, [tasks]);
 
       const stats = useMemo(() => ({
         total: tasks.length,
@@ -670,6 +1063,19 @@
         return STAFF_LIST.filter((s) => s.unit === selectedUnitFilter);
       }, [selectedUnitFilter]);
 
+      const openTaskDetail = (task) => {
+        setDetailTaskId(task.id);
+        const existingRep = task.officerReports?.[currentUser.id];
+        setMyReportStatus(existingRep?.status || 'in_progress');
+        setMyReportText(existingRep?.resultText || '');
+        setCommentType(currentUser.roleLevel <= 2 ? 'Ý kiến chỉ đạo' : 'Ý kiến tham gia');
+        setCommentText('');
+      };
+
+      const activeDetailTask = useMemo(() => {
+        return tasks.find((t) => t.id === detailTaskId) || null;
+      }, [tasks, detailTaskId]);
+
       // =========================================================================
       // MÀN HÌNH ĐĂNG NHẬP
       // =========================================================================
@@ -688,7 +1094,7 @@
                   CÔNG AN XÃ TÂN TIẾN
                 </h1>
                 <p className="text-xs text-red-100 mt-1">
-                  Hệ thống Quản trị & Điều hành Công việc Nội bộ (23 CBCS)
+                  Hệ thống Quản trị & Điều hành Công việc Nội bộ (Bản V3)
                 </p>
               </div>
 
@@ -783,51 +1189,16 @@
                   Đăng nhập hệ thống
                 </button>
 
-                <div className="pt-2 border-t border-slate-200 flex flex-col items-center gap-2">
+                <div className="pt-2 border-t border-slate-200 flex flex-col items-center">
                   <span className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full font-medium ${
                     isCloudConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
                   }`}>
                     <span className={`w-2 h-2 rounded-full ${isCloudConnected ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                     {cloudStatusMsg}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowFbModal(true)}
-                    className="text-[11px] text-slate-500 hover:text-red-700 hover:underline font-medium"
-                  >
-                    Cấu hình nâng cao (Firebase Project: {fbConfig.projectId})
-                  </button>
                 </div>
               </form>
             </div>
-
-            {showFbModal && (
-              <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-                <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-                  <div className="bg-slate-800 text-white px-5 py-3.5 flex justify-between items-center">
-                    <h3 className="font-bold text-sm">Kết Nối Dữ Liệu Dùng Chung (Firebase)</h3>
-                    <button onClick={() => setShowFbModal(false)} className="text-slate-300 hover:text-white">✕</button>
-                  </div>
-                  <form onSubmit={handleSaveFirebaseConfig} className="p-5 space-y-3 text-xs">
-                    <p className="text-slate-600 leading-relaxed">
-                      Hệ thống đã gắn sẵn dự án <strong>{fbConfig.projectId}</strong>. Chỉ nhập lại khi bạn muốn đổi sang dự án Firebase khác:
-                    </p>
-                    <textarea
-                      rows={6}
-                      placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}'
-                      value={fbInputText}
-                      onChange={(e) => setFbInputText(e.target.value)}
-                      className="w-full border border-slate-300 rounded-lg p-2.5 font-mono text-[11px]"
-                      required
-                    />
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => setShowFbModal(false)} className="px-3 py-2 bg-slate-100 rounded-lg font-semibold">Hủy</button>
-                      <button type="submit" className="px-3 py-2 bg-red-800 text-white rounded-lg font-semibold">Lưu kết nối</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            )}
           </div>
         );
       }
@@ -855,35 +1226,98 @@
                 </div>
               </div>
 
-              <div className="hidden md:flex items-center gap-2.5">
-                <button
-                  onClick={() => {
-                    setPinModalMsg({ type: '', text: '' });
-                    setShowPinModal(true);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    isDefaultPin
-                      ? 'bg-amber-400 text-red-950 hover:bg-amber-300'
-                      : 'bg-red-900/80 text-amber-200 hover:bg-red-950 border border-red-700'
-                  }`}
-                >
-                  {isDefaultPin ? 'Đổi PIN mặc định' : 'Đổi mã PIN'}
-                </button>
+              <div className="flex items-center gap-2">
+                {/* Chuông Thông báo 2 chiều */}
+                <div className="relative">
+                  <button
+                    onClick={() => {
+                      const nextOpen = !showNotifPanel;
+                      setShowNotifPanel(nextOpen);
+                      if (nextOpen) markAllNotifsRead();
+                    }}
+                    className="relative px-3 py-1.5 rounded-lg bg-red-900/90 hover:bg-red-950 border border-red-700 text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <span>Thông báo</span>
+                    {unreadNotifCount > 0 && (
+                      <span className="bg-amber-400 text-red-950 text-[11px] font-extrabold px-1.5 py-0.2 rounded-full animate-pulse">
+                        {unreadNotifCount}
+                      </span>
+                    )}
+                  </button>
+
+                  {showNotifPanel && (
+                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-900 rounded-xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+                      <div className="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
+                        <span className="font-bold text-xs">Thông báo nhiệm vụ & báo cáo ({myNotifications.length})</span>
+                        <button onClick={() => setShowNotifPanel(false)} className="text-slate-300 hover:text-white text-xs">Đóng</button>
+                      </div>
+                      <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                        {myNotifications.length === 0 ? (
+                          <p className="p-4 text-xs text-slate-500 text-center">Chưa có thông báo mới nào.</p>
+                        ) : (
+                          myNotifications.map((n) => (
+                            <div
+                              key={n.id}
+                              onClick={() => {
+                                setShowNotifPanel(false);
+                                if (n.taskId) {
+                                  const found = tasks.find((t) => t.id === n.taskId);
+                                  if (found) openTaskDetail(found);
+                                }
+                              }}
+                              className="p-3 hover:bg-slate-50 cursor-pointer space-y-1"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                  n.type === 'assign'
+                                    ? 'bg-red-100 text-red-800'
+                                    : n.type === 'report'
+                                    ? 'bg-blue-100 text-blue-800'
+                                    : 'bg-emerald-100 text-emerald-800'
+                                }`}>
+                                  {n.title}
+                                </span>
+                                <span className="text-[10px] text-slate-400">{n.createdAt}</span>
+                              </div>
+                              <p className="text-xs text-slate-700 leading-snug">{n.message}</p>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="hidden md:flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      setPinModalMsg({ type: '', text: '' });
+                      setShowPinModal(true);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      isDefaultPin
+                        ? 'bg-amber-400 text-red-950 hover:bg-amber-300'
+                        : 'bg-red-900/80 text-amber-200 hover:bg-red-950 border border-red-700'
+                    }`}
+                  >
+                    {isDefaultPin ? 'Đổi PIN mặc định' : 'Đổi mã PIN'}
+                  </button>
+
+                  <button
+                    onClick={() => setCurrentUser(null)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/60 hover:bg-red-950 text-white border border-red-700 transition"
+                  >
+                    Đăng xuất
+                  </button>
+                </div>
 
                 <button
-                  onClick={() => setCurrentUser(null)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/60 hover:bg-red-950 text-white border border-red-700 transition"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden px-2.5 py-1.5 rounded-lg bg-red-900 text-xs font-bold"
                 >
-                  Đăng xuất
+                  {mobileMenuOpen ? '✕' : '☰'}
                 </button>
               </div>
-
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden px-3 py-1.5 rounded-lg bg-red-900 text-xs font-bold"
-              >
-                {mobileMenuOpen ? 'Đóng' : 'Menu'}
-              </button>
             </div>
 
             {mobileMenuOpen && (
@@ -912,9 +1346,9 @@
             <div className="bg-red-900/95 border-t border-red-700/60">
               <div className="max-w-7xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar">
                 {[
-                  { id: 'dashboard', label: 'Tổng quan chỉ huy' },
-                  { id: 'tasks', label: `Công việc & Chỉ tiêu (${stats.total})` },
-                  { id: 'duty', label: 'Lịch trực & Tiếp dân' },
+                  { id: 'dashboard', label: 'Tổng quan & Thống kê CBCS' },
+                  { id: 'tasks', label: `Công việc & Đầu việc cụ thể (${stats.total})` },
+                  { id: 'duty', label: 'Lịch trực Tuần (7 ngày)' },
                   { id: 'staff', label: 'Phân công Lĩnh vực & Địa bàn (23 Đ/c)' }
                 ].map((tab) => {
                   const active = activeTab === tab.id;
@@ -953,160 +1387,108 @@
           )}
 
           <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
-            {/* ================= TAB 1: TỔNG QUAN CHỈ HUY ================= */}
+            {/* ================= TAB 1: TỔNG QUAN & THỐNG KÊ TỪNG ĐỒNG CHÍ ================= */}
             {activeTab === 'dashboard' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <p className="text-xs font-medium text-slate-500">Tổng đầu việc</p>
+                    <p className="text-xs font-medium text-slate-500">Tổng nhóm công việc</p>
                     <p className="text-2xl font-bold text-slate-900 mt-1">{stats.total}</p>
                     <p className="text-[11px] text-slate-500 mt-1">Liên thông 04 Tổ công tác</p>
                   </div>
                   <div className="bg-white p-4 rounded-xl shadow-sm border border-blue-200">
                     <p className="text-xs font-medium text-blue-600">Đang thực hiện</p>
                     <p className="text-2xl font-bold text-blue-700 mt-1">{stats.inProgress}</p>
-                    <p className="text-[11px] text-blue-600 mt-1">Đang bám sát tiến độ</p>
+                    <p className="text-[11px] text-blue-600 mt-1">Đang bám sát từng đầu việc</p>
                   </div>
                   <div className="bg-white p-4 rounded-xl shadow-sm border border-amber-200">
                     <p className="text-xs font-medium text-amber-600">Chờ triển khai</p>
                     <p className="text-2xl font-bold text-amber-700 mt-1">{stats.pending}</p>
-                    <p className="text-[11px] text-amber-600 mt-1">Mới giao / Đang tổng hợp</p>
+                    <p className="text-[11px] text-amber-600 mt-1">Mới giao nhiệm vụ</p>
                   </div>
                   <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-200">
                     <p className="text-xs font-medium text-emerald-600">Đã hoàn thành</p>
                     <p className="text-2xl font-bold text-emerald-700 mt-1">{stats.completed}</p>
-                    <p className="text-[11px] text-emerald-600 mt-1">Đạt chỉ tiêu đề ra</p>
+                    <p className="text-[11px] text-emerald-600 mt-1">Hoàn thành 100% đầu việc</p>
                   </div>
                 </div>
 
-                {/* Sơ đồ phân công 05 Phó Trưởng CAX theo Lĩnh vực & Địa bàn */}
+                {/* Bảng thống kê kết quả thực hiện của từng CBCS để Chỉ huy theo dõi */}
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                  <div className="bg-red-900 text-white px-4 py-3 flex items-center justify-between">
-                    <h2 className="font-bold text-sm">Phân Công Ban Chỉ Huy Theo Lĩnh Vực Chuyên Môn & Địa Bàn</h2>
-                  </div>
-                  <div className="p-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-red-800 block">Trung tá Đinh Văn Nghị</span>
-                      <span className="text-slate-700 font-semibold block mt-1">• Lĩnh vực: Phòng chống tội phạm</span>
-                      <span className="text-slate-500 block mt-0.5">• Địa bàn: Tổ Địa bàn số 2</span>
+                  <div className="bg-red-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="font-bold text-sm sm:text-base">
+                        Bảng Theo Dõi, Thống Kê Kết Quả Thực Hiện Nhiệm Vụ Từng Đồng Chí (17 CBCS)
+                      </h2>
+                      <p className="text-[11px] text-amber-200">
+                        Tổng hợp tự động từ báo cáo cá nhân và xác nhận ghi nhận kết quả của Chỉ huy
+                      </p>
                     </div>
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-red-800 block">Đại úy Nguyễn Duy Đạt</span>
-                      <span className="text-slate-700 font-semibold block mt-1">• Lĩnh vực: Cảnh sát khu vực</span>
-                      <span className="text-slate-500 block mt-0.5">• Địa bàn: Tổ Địa bàn số 1</span>
-                    </div>
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-red-800 block">Thiếu tá Nguyễn Tri Toản</span>
-                      <span className="text-slate-700 font-semibold block mt-1">• Lĩnh vực: Cảnh sát trật tự</span>
-                      <span className="text-slate-500 block mt-0.5">• Địa bàn: Tổ Địa bàn số 2</span>
-                    </div>
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-red-800 block">Trung tá Lê Thành Công</span>
-                      <span className="text-slate-700 font-semibold block mt-1">• Lĩnh vực: An ninh</span>
-                      <span className="text-slate-500 block mt-0.5">• Địa bàn: Tổ Địa bàn số 1</span>
-                    </div>
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-red-800 block">Thiếu tá Dương Thanh Tân</span>
-                      <span className="text-slate-700 font-semibold block mt-1">• Lĩnh vực: Tham mưu tổng hợp</span>
-                      <span className="text-slate-500 block mt-0.5">• Phụ trách: Tổ Tham mưu TH</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Danh sách công việc trọng tâm */}
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <h2 className="font-bold text-slate-900 text-sm sm:text-base">
-                      Nhiệm vụ trọng tâm đang triển khai
-                    </h2>
                     {currentUser.roleLevel <= 2 && (
                       <button
                         onClick={() => setShowTaskModal(true)}
-                        className="bg-red-800 hover:bg-red-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg"
+                        className="bg-amber-400 hover:bg-amber-300 text-red-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow"
                       >
-                        + Giao việc mới
+                        + Giao nhiệm vụ mới
                       </button>
                     )}
                   </div>
-
-                  <div className="space-y-3">
-                    {tasks.slice(0, 5).map((task) => (
-                      <div key={task.id} className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60 space-y-2">
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div>
-                            <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800">
-                                {task.domainName}
-                              </span>
-                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
-                                {task.type}
-                              </span>
-                              {(task.units || []).map((u) => (
-                                <span key={u} className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-200 text-slate-700">
-                                  {u}
-                                </span>
-                              ))}
-                            </div>
-                            <h3 className="font-bold text-slate-900 text-sm">{task.title}</h3>
-                          </div>
-
-                          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                            task.status === 'completed'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : task.status === 'in_progress'
-                              ? 'bg-blue-100 text-blue-800'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}>
-                            {task.status === 'completed' ? 'Hoàn thành (100%)' : `Đang làm (${task.progress}%)`}
-                          </span>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-slate-700 bg-white p-2.5 rounded border border-slate-200/80">
-                          <div>
-                            <span className="text-slate-500">Chỉ huy lĩnh vực:</span>{' '}
-                            <strong className="text-red-900">{task.domainCommanderName}</strong>
-                          </div>
-                          <div>
-                            <span className="text-slate-500">Chỉ huy địa bàn theo dõi:</span>{' '}
-                            <strong>{(task.areaCommanderNames || []).join(', ') || 'Không'}</strong>
-                          </div>
-                          <div>
-                            <span className="text-slate-500">CBCS thực hiện ({(task.assigneeNames || []).length} đ/c):</span>{' '}
-                            <strong className="text-blue-900">{(task.assigneeNames || []).join(', ')}</strong>
-                          </div>
-                          <div>
-                            <span className="text-slate-500">Tổ Tham mưu tổng hợp:</span>{' '}
-                            <strong>{(task.staffMonitorNames || []).join(', ') || 'Không'}</strong>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
-                          <span>Hạn hoàn thành: <strong>{task.deadline}</strong></span>
-                          <button
-                            onClick={() => setEditingTask(task)}
-                            className="text-red-700 font-semibold hover:underline"
-                          >
-                            Cập nhật báo cáo →
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="bg-slate-100 border-b border-slate-200 text-slate-700">
+                          <th className="p-3 font-bold">STT</th>
+                          <th className="p-3 font-bold">Cán bộ chiến sỹ</th>
+                          <th className="p-3 font-bold">Tổ công tác</th>
+                          <th className="p-3 font-bold text-center">Nhiệm vụ được giao</th>
+                          <th className="p-3 font-bold text-center">Đã báo cáo hoàn thành</th>
+                          <th className="p-3 font-bold text-center">Chỉ huy đã ghi nhận</th>
+                          <th className="p-3 font-bold">Tỷ lệ hoàn thành</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {officerStats.map((st, idx) => {
+                          const pct = st.totalAssigned > 0 ? Math.round((st.completedCount / st.totalAssigned) * 100) : 0;
+                          return (
+                            <tr key={st.id} className="hover:bg-slate-50">
+                              <td className="p-3 text-slate-500">{idx + 1}</td>
+                              <td className="p-3 font-bold text-slate-900 whitespace-nowrap">{st.name}</td>
+                              <td className="p-3 text-slate-700 whitespace-nowrap">{st.unit}</td>
+                              <td className="p-3 text-center font-bold text-slate-800">{st.totalAssigned}</td>
+                              <td className="p-3 text-center font-bold text-blue-700">{st.completedCount}</td>
+                              <td className="p-3 text-center font-bold text-emerald-700">{st.verifiedCount}</td>
+                              <td className="p-3 min-w-[140px]">
+                                <div className="flex items-center gap-2">
+                                  <div className="flex-1 bg-slate-200 rounded-full h-2">
+                                    <div
+                                      className={`h-2 rounded-full ${pct === 100 ? 'bg-emerald-600' : 'bg-red-700'}`}
+                                      style={{ width: `${pct}%` }}
+                                    ></div>
+                                  </div>
+                                  <span className="text-xs font-bold text-slate-700 w-9 text-right">{pct}%</span>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
             )}
 
-            {/* ================= TAB 2: QUẢN LÝ CÔNG VIỆC & CHỈ TIÊU ================= */}
+            {/* ================= TAB 2: QUẢN LÝ CÔNG VIỆC & CHECKLIST ĐẦU VIỆC CỤ THỂ ================= */}
             {activeTab === 'tasks' && (
               <div className="space-y-4">
                 <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <h2 className="font-bold text-slate-900 text-base">
-                        Danh mục Nhiệm vụ Liên Tổ Địa Bàn & Theo Lĩnh Vực Chuyên Môn
+                        Quản Lý Nhiệm Vụ Cụ Thể, Tích Từng Đầu Việc & Ghi Nhận Kết Quả
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Gắn kết chặt chẽ 4 tuyến: Chỉ huy lĩnh vực — Chỉ huy địa bàn — CBCS thực hiện — Cán bộ Tham mưu tổng hợp
+                        Tích trực tiếp từng nội dung đầu việc bên dưới mỗi nhiệm vụ hoặc bấm vào nhiệm vụ để báo cáo cá nhân, ghi nhận kết quả và tham gia ý kiến/giải trình
                       </p>
                     </div>
                     {currentUser.roleLevel <= 2 && (
@@ -1174,154 +1556,299 @@
                   </div>
                 </div>
 
-                {/* Danh sách thẻ công việc */}
-                <div className="space-y-3">
-                  {filteredTasks.map((task) => (
-                    <div key={task.id} className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-red-800 text-white">
-                              {task.domainName}
-                            </span>
-                            <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                              task.type === 'Đột xuất / Vụ việc'
-                                ? 'bg-amber-100 text-amber-900'
-                                : task.type === 'Chỉ tiêu tháng'
-                                ? 'bg-purple-100 text-purple-800'
-                                : 'bg-blue-100 text-blue-800'
-                            }`}>
-                              {task.type}
-                            </span>
-                            {(task.units || []).map((u) => (
-                              <span key={u} className="text-[11px] font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
-                                {u}
+                {/* Danh sách nhóm công việc + Checklist từng nội dung */}
+                <div className="space-y-4">
+                  {filteredTasks.map((task) => {
+                    const subItems = task.subItems || [];
+                    const doneSubCount = subItems.filter((s) => s.done).length;
+                    const verifiedCount = (task.assigneeIds || []).filter((id) => task.officerReports?.[id]?.verifiedByCommander).length;
+
+                    return (
+                      <div key={task.id} className="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 space-y-3.5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-red-800 text-white">
+                                {task.domainName}
                               </span>
-                            ))}
-                            <span className="text-xs text-slate-500">• Hạn: <strong>{task.deadline}</strong></span>
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                                {task.type}
+                              </span>
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                                Đã tích: {doneSubCount}/{subItems.length} đầu việc
+                              </span>
+                              <span className="text-xs text-slate-500">• Hạn: <strong>{task.deadline}</strong></span>
+                            </div>
+                            <h3 className="font-bold text-slate-900 text-sm sm:text-base">{task.title}</h3>
                           </div>
-                          <h3 className="font-bold text-slate-900 text-sm sm:text-base">{task.title}</h3>
-                        </div>
 
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setEditingTask(task)}
-                            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold"
-                          >
-                            Báo cáo tiến độ
-                          </button>
-                          {currentUser.roleLevel <= 2 && (
+                          <div className="flex flex-wrap items-center gap-2">
                             <button
-                              onClick={() => handleDeleteTask(task.id)}
-                              className="px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg font-medium"
+                              onClick={() => openTaskDetail(task)}
+                              className="px-3.5 py-2 bg-red-800 hover:bg-red-900 text-white rounded-lg text-xs font-bold shadow-sm"
                             >
-                              Xóa
+                              Báo cáo / Ý kiến & Ghi nhận ({(task.comments || []).length})
                             </button>
-                          )}
+                            {currentUser.roleLevel <= 2 && (
+                              <button
+                                onClick={() => handleDeleteTask(task.id)}
+                                className="px-2.5 py-2 text-xs text-red-600 hover:bg-red-50 rounded-lg font-medium border border-red-200"
+                              >
+                                Xóa
+                              </button>
+                            )}
+                          </div>
                         </div>
-                      </div>
 
-                      {/* 4 tuyến phối hợp thực hiện & theo dõi */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-                        <div className="p-2.5 rounded-lg bg-red-50/70 border border-red-200/80">
-                          <span className="text-[10px] font-bold uppercase text-red-700 block">1. Chỉ huy phụ trách lĩnh vực</span>
-                          <span className="font-bold text-slate-900 mt-0.5 block">{task.domainCommanderName}</span>
+                        {/* Checklist tích riêng từng nội dung trong nhóm công việc */}
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold text-slate-800 uppercase">
+                              Danh sách nội dung đầu việc cụ thể (Tích chọn khi hoàn thành):
+                            </span>
+                            <span className="text-xs font-bold text-red-800">{task.progress}%</span>
+                          </div>
+                          <div className="divide-y divide-slate-200/80">
+                            {subItems.map((sub) => (
+                              <label
+                                key={sub.id}
+                                className="flex items-start justify-between gap-3 py-2 cursor-pointer hover:bg-white px-2 rounded transition"
+                              >
+                                <div className="flex items-start gap-2.5">
+                                  <input
+                                    type="checkbox"
+                                    checked={Boolean(sub.done)}
+                                    onChange={() => handleToggleSubItem(task, sub.id)}
+                                    className="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer"
+                                  />
+                                  <span className={`text-xs sm:text-sm ${sub.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}`}>
+                                    {sub.text}
+                                  </span>
+                                </div>
+                                {sub.done && (
+                                  <span className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                                    ✓ {sub.doneBy} ({sub.doneAt})
+                                  </span>
+                                )}
+                              </label>
+                            ))}
+                          </div>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
-                          <span className="text-[10px] font-bold uppercase text-amber-800 block">2. Chỉ huy phụ trách địa bàn</span>
-                          <span className="font-semibold text-slate-900 mt-0.5 block">
-                            {(task.areaCommanderNames || []).join(', ') || 'Không áp dụng'}
-                          </span>
-                        </div>
-                        <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200/80">
-                          <span className="text-[10px] font-bold uppercase text-blue-800 block">
-                            3. CBCS trực tiếp thực hiện ({(task.assigneeNames || []).length} đ/c)
-                          </span>
-                          <span className="font-bold text-blue-950 mt-0.5 block">
-                            {(task.assigneeNames || []).join(', ')}
-                          </span>
-                        </div>
-                        <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
-                          <span className="text-[10px] font-bold uppercase text-emerald-800 block">4. Tổ Tham mưu tổng hợp</span>
-                          <span className="font-semibold text-slate-900 mt-0.5 block">
-                            {(task.staffMonitorNames || []).join(', ') || 'Chưa gắn cán bộ'}
-                          </span>
-                        </div>
-                      </div>
 
-                      {/* Thanh tiến độ */}
-                      <div>
-                        <div className="flex justify-between text-xs mb-1">
-                          <span className="text-slate-500">Người giao việc: {task.assignedByName}</span>
-                          <span className="font-bold text-red-800">{task.progress}%</span>
-                        </div>
-                        <div className="w-full bg-slate-200 rounded-full h-2">
-                          <div
-                            className={`h-2 rounded-full transition-all ${task.progress === 100 ? 'bg-emerald-600' : 'bg-red-700'}`}
-                            style={{ width: `${task.progress}%` }}
-                          ></div>
+                        {/* Tóm tắt kết quả từng CBCS & 4 tuyến theo dõi */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                          <div className="p-2.5 rounded-lg bg-red-50/70 border border-red-200/80">
+                            <span className="text-[10px] font-bold uppercase text-red-700 block">1. Chỉ huy lĩnh vực</span>
+                            <span className="font-bold text-slate-900 mt-0.5 block">{task.domainCommanderName}</span>
+                          </div>
+                          <div className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                            <span className="text-[10px] font-bold uppercase text-amber-800 block">2. Chỉ huy địa bàn</span>
+                            <span className="font-semibold text-slate-900 mt-0.5 block">
+                              {(task.areaCommanderNames || []).join(', ') || 'Không áp dụng'}
+                            </span>
+                          </div>
+                          <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200/80">
+                            <span className="text-[10px] font-bold uppercase text-blue-800 block">
+                              3. CBCS thực hiện (Đã ghi nhận: {verifiedCount}/{(task.assigneeIds || []).length})
+                            </span>
+                            <span className="font-bold text-blue-950 mt-0.5 block">
+                              {(task.assigneeNames || []).join(', ')}
+                            </span>
+                          </div>
+                          <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
+                            <span className="text-[10px] font-bold uppercase text-emerald-800 block">4. Tổ Tham mưu tổng hợp</span>
+                            <span className="font-semibold text-slate-900 mt-0.5 block">
+                              {(task.staffMonitorNames || []).join(', ') || 'Chưa gắn cán bộ'}
+                            </span>
+                          </div>
                         </div>
                       </div>
-
-                      <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 text-xs text-slate-700 space-y-1">
-                        <p><strong>Chỉ tiêu yêu cầu:</strong> {task.targetMetric}</p>
-                        <p><strong>Kết quả / Báo cáo mới nhất:</strong> {task.note}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
 
-            {/* ================= TAB 3: LỊCH TRỰC BAN & TIẾP CÔNG DÂN ================= */}
+            {/* ================= TAB 3: LỊCH TRỰC CẢ TUẦN (7 NGÀY) & PHÂN QUYỀN ================= */}
             {activeTab === 'duty' && (
               <div className="space-y-4">
-                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
                     <h2 className="font-bold text-slate-900 text-base">
-                      Bảng Phân Công Trực Ban, Trực Chiến & Tiếp Công Dân
+                      Bảng Phân Công Lịch Trực Tuần Công An Xã Tân Tiến
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Đảm bảo quân số trực 24/24h, tiếp nhận tin báo tố giác tội phạm và giải quyết TTHC
+                      Gồm 4 vị trí trực cả tuần (Thứ Hai đến Chủ Nhật): Trực chỉ huy — Trực ban — Trực ngoài giờ — Trực tiếp công dân
                     </p>
                   </div>
-                  {currentUser.roleLevel <= 2 && (
-                    <button
-                      onClick={() => setShowDutyModal(true)}
-                      className="bg-red-800 hover:bg-red-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg"
-                    >
-                      + Thêm ca trực mới
-                    </button>
-                  )}
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {currentUser.role === 'admin' && (
+                      <button
+                        onClick={() => setShowDutyPermModal(true)}
+                        className="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-red-950 shadow-sm"
+                      >
+                        Cấp quyền cập nhật lịch trực ({dutyEditors.length} CBCS)
+                      </button>
+                    )}
+
+                    {canEditDuty && !isEditingWeeklyDuty && (
+                      <button
+                        onClick={() => {
+                          setDraftWeeklyDuty(JSON.parse(JSON.stringify(weeklyDuty)));
+                          setIsEditingWeeklyDuty(true);
+                        }}
+                        className="px-4 py-2 rounded-lg text-xs font-bold bg-red-800 hover:bg-red-900 text-white shadow-sm"
+                      >
+                        Chỉnh sửa lịch trực cả tuần
+                      </button>
+                    )}
+
+                    {isEditingWeeklyDuty && (
+                      <>
+                        <button
+                          onClick={() => setIsEditingWeeklyDuty(false)}
+                          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700"
+                        >
+                          Hủy
+                        </button>
+                        <button
+                          onClick={handleSaveWeeklyDuty}
+                          className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow"
+                        >
+                          Lưu lịch trực tuần
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4">
-                  {duties.map((d) => (
-                    <div key={d.id} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                      <div className="bg-red-900 text-white px-4 py-2.5 flex items-center justify-between">
-                        <span className="font-bold text-sm">{d.dayName}, ngày {d.date}</span>
-                        <span className="text-xs bg-amber-400 text-red-950 font-bold px-2.5 py-0.5 rounded">Trực 24/24h</span>
-                      </div>
-                      <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                          <p className="text-slate-500 text-xs font-semibold uppercase">Chỉ huy trực lãnh đạo</p>
-                          <p className="font-bold text-red-900 mt-1">{d.commander}</p>
-                        </div>
-                        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                          <p className="text-slate-500 text-xs font-semibold uppercase">Tổ trực ban hình sự & trực chiến</p>
-                          <p className="font-semibold text-slate-900 mt-1">{d.dutyTeam}</p>
-                        </div>
-                        <div className="p-3 bg-blue-50/70 rounded-lg border border-blue-200">
-                          <p className="text-blue-700 text-xs font-semibold uppercase">Trực tiếp công dân & Giải quyết TTHC</p>
-                          <p className="text-slate-800 mt-1">{d.citizenReception}</p>
-                        </div>
-                        <div className="p-3 bg-amber-50/70 rounded-lg border border-amber-200">
-                          <p className="text-amber-800 text-xs font-semibold uppercase">Tổ tuần tra kiểm soát & Xử lý vụ việc</p>
-                          <p className="text-slate-800 mt-1">{d.patrolTeam}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                {/* Khung tiêu đề tuần */}
+                <div className="bg-red-900 text-white px-4 py-3 rounded-t-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  {isEditingWeeklyDuty ? (
+                    <input
+                      type="text"
+                      value={draftWeeklyDuty.weekLabel}
+                      onChange={(e) => setDraftWeeklyDuty({ ...draftWeeklyDuty, weekLabel: e.target.value })}
+                      className="bg-red-950 border border-amber-400 rounded px-3 py-1.5 text-sm font-bold text-amber-200 w-full sm:w-96 outline-none"
+                    />
+                  ) : (
+                    <span className="font-bold text-sm sm:text-base text-amber-300">{weeklyDuty.weekLabel}</span>
+                  )}
+                  <span className="text-xs text-red-100">
+                    {canEditDuty ? 'Bạn có quyền chỉnh sửa bảng lịch trực này' : 'Chế độ xem đồng bộ toàn đơn vị'}
+                  </span>
+                </div>
+
+                {/* Bảng lịch trực 7 ngày trong tuần */}
+                <div className="bg-white rounded-b-xl shadow-sm border border-slate-200 overflow-x-auto -mt-4">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-slate-100 border-b border-slate-300 text-slate-800">
+                        <th className="p-3 font-bold border-r border-slate-200 w-32">Thứ / Ngày</th>
+                        <th className="p-3 font-bold border-r border-slate-200 min-w-[180px]">1. Trực chỉ huy</th>
+                        <th className="p-3 font-bold border-r border-slate-200 min-w-[180px]">2. Trực ban</th>
+                        <th className="p-3 font-bold border-r border-slate-200 min-w-[220px]">3. Trực ngoài giờ</th>
+                        <th className="p-3 font-bold min-w-[220px]">4. Trực tiếp công dân</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {(isEditingWeeklyDuty ? draftWeeklyDuty.days : weeklyDuty.days).map((day, idx) => (
+                        <tr key={day.id} className={idx >= 5 ? 'bg-amber-50/40' : 'hover:bg-slate-50'}>
+                          <td className="p-3 border-r border-slate-200 align-top">
+                            <span className="font-bold text-red-900 block">{day.dayName}</span>
+                            {isEditingWeeklyDuty ? (
+                              <input
+                                type="text"
+                                value={day.date}
+                                onChange={(e) => {
+                                  const nextDays = [...draftWeeklyDuty.days];
+                                  nextDays[idx] = { ...day, date: e.target.value };
+                                  setDraftWeeklyDuty({ ...draftWeeklyDuty, days: nextDays });
+                                }}
+                                className="mt-1 w-24 border border-slate-300 rounded px-2 py-1 text-xs"
+                              />
+                            ) : (
+                              <span className="text-xs text-slate-500">{day.date}</span>
+                            )}
+                          </td>
+
+                          <td className="p-3 border-r border-slate-200 align-top">
+                            {isEditingWeeklyDuty ? (
+                              <select
+                                value={day.commanderDuty}
+                                onChange={(e) => {
+                                  const nextDays = [...draftWeeklyDuty.days];
+                                  nextDays[idx] = { ...day, commanderDuty: e.target.value };
+                                  setDraftWeeklyDuty({ ...draftWeeklyDuty, days: nextDays });
+                                }}
+                                className="w-full border border-slate-300 rounded px-2 py-1.5 text-xs bg-white font-semibold"
+                              >
+                                {STAFF_LIST.filter((s) => s.roleLevel <= 2).map((c) => (
+                                  <option key={c.id} value={`${c.rank} ${c.name}`}>
+                                    {c.rank} {c.name}
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <span className="font-bold text-red-900">{day.commanderDuty}</span>
+                            )}
+                          </td>
+
+                          <td className="p-3 border-r border-slate-200 align-top">
+                            {isEditingWeeklyDuty ? (
+                              <textarea
+                                rows={2}
+                                value={day.deskDuty}
+                                onChange={(e) => {
+                                  const nextDays = [...draftWeeklyDuty.days];
+                                  nextDays[idx] = { ...day, deskDuty: e.target.value };
+                                  setDraftWeeklyDuty({ ...draftWeeklyDuty, days: nextDays });
+                                }}
+                                className="w-full border border-slate-300 rounded px-2 py-1 text-xs"
+                              />
+                            ) : (
+                              <span className="font-semibold text-slate-900">{day.deskDuty}</span>
+                            )}
+                          </td>
+
+                          <td className="p-3 border-r border-slate-200 align-top">
+                            {isEditingWeeklyDuty ? (
+                              <textarea
+                                rows={2}
+                                value={day.afterHoursDuty}
+                                onChange={(e) => {
+                                  const nextDays = [...draftWeeklyDuty.days];
+                                  nextDays[idx] = { ...day, afterHoursDuty: e.target.value };
+                                  setDraftWeeklyDuty({ ...draftWeeklyDuty, days: nextDays });
+                                }}
+                                className="w-full border border-slate-300 rounded px-2 py-1 text-xs"
+                              />
+                            ) : (
+                              <span className="text-slate-800">{day.afterHoursDuty}</span>
+                            )}
+                          </td>
+
+                          <td className="p-3 align-top">
+                            {isEditingWeeklyDuty ? (
+                              <textarea
+                                rows={2}
+                                value={day.citizenReception}
+                                onChange={(e) => {
+                                  const nextDays = [...draftWeeklyDuty.days];
+                                  nextDays[idx] = { ...day, citizenReception: e.target.value };
+                                  setDraftWeeklyDuty({ ...draftWeeklyDuty, days: nextDays });
+                                }}
+                                className="w-full border border-slate-300 rounded px-2 py-1 text-xs"
+                              />
+                            ) : (
+                              <span className="text-blue-950 font-medium">{day.citizenReception}</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             )}
@@ -1426,14 +1953,234 @@
             )}
           </main>
 
-          {/* ================= MODAL GIAO NHIỆM VỤ MỚI ================= */}
+          {/* ================= MODAL CHI TIẾT NHIỆM VỤ: CHECKLIST + BÁO CÁO CÁ NHÂN + Ý KIẾN GIẢI TRÌNH ================= */}
+          {activeDetailTask && (
+            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+              <div className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl my-4">
+                <div className="bg-red-800 text-white px-5 py-3.5 flex items-center justify-between">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-wider text-amber-300 font-bold">
+                      {activeDetailTask.domainName} • Hạn: {activeDetailTask.deadline}
+                    </span>
+                    <h3 className="font-bold text-sm sm:text-base mt-0.5">{activeDetailTask.title}</h3>
+                  </div>
+                  <button onClick={() => setDetailTaskId(null)} className="text-red-200 hover:text-white text-lg font-bold">✕</button>
+                </div>
+
+                <div className="p-4 sm:p-5 space-y-5 max-h-[82vh] overflow-y-auto text-xs sm:text-sm">
+                  {/* Phần 1: Tích riêng từng nội dung đầu việc cụ thể */}
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-bold text-slate-900 uppercase text-xs">
+                        1. Tích hoàn thành từng nội dung đầu việc cụ thể ({activeDetailTask.progress}%)
+                      </h4>
+                    </div>
+                    <div className="space-y-1.5">
+                      {(activeDetailTask.subItems || []).map((sub) => (
+                        <label key={sub.id} className="flex items-start justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer">
+                          <div className="flex items-start gap-2.5">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(sub.done)}
+                              onChange={() => handleToggleSubItem(activeDetailTask, sub.id)}
+                              className="mt-0.5 w-4 h-4 accent-emerald-600"
+                            />
+                            <span className={sub.done ? 'line-through text-slate-400' : 'font-medium text-slate-900'}>
+                              {sub.text}
+                            </span>
+                          </div>
+                          {sub.done && (
+                            <span className="text-[11px] text-emerald-700 font-semibold shrink-0">
+                              ✓ {sub.doneBy} ({sub.doneAt})
+                            </span>
+                          )}
+                        </label>
+                      ))}
+                    </div>
+
+                    {currentUser.roleLevel <= 2 && (
+                      <div className="flex gap-2 pt-1">
+                        <input
+                          type="text"
+                          placeholder="Bổ sung thêm đầu việc cụ thể vào nhóm nhiệm vụ này..."
+                          value={newSubItemInDetail}
+                          onChange={(e) => setNewSubItemInDetail(e.target.value)}
+                          className="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleAddDetailSubItem(activeDetailTask)}
+                          className="px-3 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-semibold"
+                        >
+                          + Thêm ý
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Phần 2: Ghi nhận kết quả báo cáo của từng CBCS */}
+                  <div className="space-y-2.5">
+                    <h4 className="font-bold text-slate-900 uppercase text-xs">
+                      2. Theo dõi & Ghi nhận kết quả báo cáo của từng CBCS được giao
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                      {(activeDetailTask.assigneeIds || []).map((uid) => {
+                        const staffObj = STAFF_LIST.find((s) => s.id === uid);
+                        const rep = activeDetailTask.officerReports?.[uid] || { status: 'pending', resultText: '', verifiedByCommander: false };
+                        return (
+                          <div key={uid} className="p-3 rounded-xl border border-slate-200 bg-white space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <div>
+                                <span className="font-bold text-slate-900">{staffObj?.name}</span>
+                                <span className="text-[11px] text-slate-500 block">{staffObj?.unit}</span>
+                              </div>
+                              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                                rep.status === 'completed'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : rep.status === 'in_progress'
+                                  ? 'bg-blue-100 text-blue-800'
+                                  : 'bg-slate-100 text-slate-600'
+                              }`}>
+                                {rep.status === 'completed' ? 'Báo cáo xong' : rep.status === 'in_progress' ? 'Đang thực hiện' : 'Chưa báo cáo'}
+                              </span>
+                            </div>
+
+                            <p className="text-xs text-slate-700 bg-slate-50 p-2 rounded border border-slate-100 min-h-[42px]">
+                              {rep.resultText || 'Chưa có nội dung báo cáo cụ thể.'}
+                            </p>
+
+                            <div className="flex items-center justify-between pt-1">
+                              {rep.verifiedByCommander ? (
+                                <span className="text-[11px] font-bold text-emerald-700">
+                                  ✓ {rep.verifiedAt}
+                                </span>
+                              ) : (
+                                <span className="text-[11px] text-amber-700">Chờ chỉ huy ghi nhận</span>
+                              )}
+
+                              {currentUser.roleLevel <= 2 && rep.resultText && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleVerifyOfficerReport(activeDetailTask, uid)}
+                                  className={`px-2.5 py-1 rounded text-[11px] font-bold ${
+                                    rep.verifiedByCommander
+                                      ? 'bg-slate-200 text-slate-700'
+                                      : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                                  }`}
+                                >
+                                  {rep.verifiedByCommander ? 'Hủy ghi nhận' : 'Ghi nhận kết quả'}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Form dành cho CBCS hoặc Phó CAX gửi báo cáo kết quả -> Thông báo về Trưởng CAX */}
+                    {((activeDetailTask.assigneeIds || []).includes(currentUser.id) || currentUser.roleLevel === 2) && (
+                      <form onSubmit={(e) => handleSubmitOfficerReport(e, activeDetailTask)} className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5 mt-2">
+                        <p className="text-xs font-bold text-blue-950">
+                          Gửi báo cáo kết quả thực hiện của cá nhân (Tự động thông báo về Trưởng Công an xã):
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <select
+                            value={myReportStatus}
+                            onChange={(e) => setMyReportStatus(e.target.value)}
+                            className="border border-blue-300 rounded-lg px-3 py-2 text-xs bg-white font-semibold"
+                          >
+                            <option value="in_progress">Đang thực hiện</option>
+                            <option value="completed">Đã hoàn thành phần việc</option>
+                          </select>
+                          <input
+                            type="text"
+                            required
+                            placeholder="Nhập cụ thể số liệu, kết quả đã làm được..."
+                            value={myReportText}
+                            onChange={(e) => setMyReportText(e.target.value)}
+                            className="sm:col-span-2 border border-blue-300 rounded-lg px-3 py-2 text-xs bg-white outline-none"
+                          />
+                        </div>
+                        <div className="flex justify-end">
+                          <button type="submit" className="px-4 py-1.5 bg-blue-800 hover:bg-blue-900 text-white rounded-lg text-xs font-bold">
+                            Gửi báo cáo về Trưởng CAX
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+
+                  {/* Phần 3: Ý kiến tham gia / Giải trình sau khi giao nhiệm vụ */}
+                  <div className="space-y-2.5 border-t border-slate-200 pt-4">
+                    <h4 className="font-bold text-slate-900 uppercase text-xs">
+                      3. Ý kiến tham gia, chỉ đạo & Nội dung giải trình ({(activeDetailTask.comments || []).length})
+                    </h4>
+
+                    <div className="space-y-2 max-h-48 overflow-y-auto bg-slate-50 p-3 rounded-xl border border-slate-200">
+                      {(activeDetailTask.comments || []).length === 0 ? (
+                        <p className="text-xs text-slate-500 text-center py-2">
+                          Chưa có ý kiến tham gia hoặc nội dung giải trình nào.
+                        </p>
+                      ) : (
+                        (activeDetailTask.comments || []).map((c) => (
+                          <div key={c.id} className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-xs text-slate-900">{c.authorName}</span>
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                  c.type.includes('Giải trình')
+                                    ? 'bg-amber-100 text-amber-900'
+                                    : c.type.includes('chỉ đạo')
+                                    ? 'bg-red-100 text-red-800'
+                                    : 'bg-blue-100 text-blue-800'
+                                }`}>
+                                  {c.type}
+                                </span>
+                              </div>
+                              <span className="text-[10px] text-slate-400">{c.createdAt}</span>
+                            </div>
+                            <p className="text-xs text-slate-700">{c.text}</p>
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    <form onSubmit={(e) => handleAddComment(e, activeDetailTask)} className="flex flex-col sm:flex-row gap-2">
+                      <select
+                        value={commentType}
+                        onChange={(e) => setCommentType(e.target.value)}
+                        className="border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white font-semibold"
+                      >
+                        <option value="Ý kiến tham gia">Ý kiến tham gia</option>
+                        <option value="Nội dung giải trình">Nội dung giải trình</option>
+                        {currentUser.roleLevel <= 2 && <option value="Ý kiến chỉ đạo">Ý kiến chỉ đạo</option>}
+                      </select>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Nhập ý kiến tham gia, khó khăn vướng mắc hoặc nội dung giải trình..."
+                        value={commentText}
+                        onChange={(e) => setCommentText(e.target.value)}
+                        className="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-red-700"
+                      />
+                      <button type="submit" className="px-4 py-2 bg-red-800 hover:bg-red-900 text-white rounded-lg text-xs font-bold shrink-0">
+                        Gửi ý kiến
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ================= MODAL GIAO NHIỆM VỤ MỚI (CÓ CHECKLIST ĐẦU VIỆC CỤ THỂ) ================= */}
           {showTaskModal && (
             <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
               <div className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-4">
                 <div className="bg-red-800 text-white px-5 py-3.5 flex items-center justify-between">
                   <div>
-                    <h3 className="font-bold text-base">Giao Nhiệm Vụ / Chỉ Tiêu Liên Tổ Địa Bàn & Lĩnh Vực</h3>
-                    <p className="text-[11px] text-amber-200">Chọn đồng thời nhiều cán bộ trên cả 2 tổ địa bàn và gắn 3 tuyến chỉ huy/tham mưu theo dõi</p>
+                    <h3 className="font-bold text-base">Giao Nhiệm Vụ Mới & Tách Đầu Việc Cụ Thể</h3>
+                    <p className="text-[11px] text-amber-200">Tự động gửi thông báo đến Phó CAX, CBCS thực hiện và Tổ Tham mưu tổng hợp</p>
                   </div>
                   <button onClick={() => setShowTaskModal(false)} className="text-red-200 hover:text-white text-lg font-bold">✕</button>
                 </div>
@@ -1441,11 +2188,11 @@
                 <form onSubmit={handleAddTask} className="p-4 sm:p-5 space-y-4 text-xs sm:text-sm max-h-[82vh] overflow-y-auto">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">1. Nội dung nhiệm vụ / công việc *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">1. Tên nhóm công việc / nhiệm vụ chính *</label>
                       <input
                         type="text"
                         required
-                        placeholder="Nhập nội dung công việc cần triển khai..."
+                        placeholder="Nhập tên nhóm công việc cần chỉ đạo..."
                         value={taskForm.title}
                         onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
                         className="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:border-red-700"
@@ -1465,10 +2212,56 @@
                     </div>
                   </div>
 
+                  {/* Tách riêng từng nội dung đầu việc cụ thể */}
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-2">
+                    <label className="block text-xs font-bold text-slate-900">
+                      2. Tách các nội dung đầu việc cụ thể để tích theo dõi tiến độ ({taskForm.subItems.length} đầu việc):
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Nhập từng nội dung cụ thể (VD: Rà soát danh sách hộ kinh doanh...) rồi bấm Thêm"
+                        value={newSubItemText}
+                        onChange={(e) => setNewSubItemText(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleAddFormSubItem();
+                          }
+                        }}
+                        className="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddFormSubItem}
+                        className="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-bold shrink-0"
+                      >
+                        + Thêm đầu việc
+                      </button>
+                    </div>
+
+                    {taskForm.subItems.length > 0 && (
+                      <ul className="space-y-1.5 pt-1">
+                        {taskForm.subItems.map((item, idx) => (
+                          <li key={item.id} className="flex items-center justify-between bg-white px-3 py-1.5 rounded border border-slate-200 text-xs">
+                            <span><strong>{idx + 1}.</strong> {item.text}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveFormSubItem(item.id)}
+                              className="text-red-600 font-bold ml-2"
+                            >
+                              Xóa
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
                   <div className="p-3.5 rounded-xl bg-red-50/70 border border-red-200 grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-red-900 mb-1">
-                        2. Lĩnh vực công tác chuyên môn *
+                        3. Lĩnh vực công tác chuyên môn *
                       </label>
                       <select
                         value={taskForm.domainId}
@@ -1482,7 +2275,7 @@
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-red-900 mb-1">
-                        Chỉ huy phụ trách lĩnh vực (Tự động gắn theo lĩnh vực)
+                        Chỉ huy phụ trách lĩnh vực (Nhận thông báo chỉ đạo)
                       </label>
                       <select
                         value={taskForm.domainCommanderId}
@@ -1501,7 +2294,7 @@
                   <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="text-xs font-bold text-blue-950">
-                        3. Chọn Cán bộ thực hiện (Đã chọn: <span className="text-red-700">{taskForm.assigneeIds.length} đồng chí</span>) *
+                        4. Chọn Cán bộ thực hiện (Đã chọn: <span className="text-red-700">{taskForm.assigneeIds.length} đồng chí</span>) *
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         <button
@@ -1509,14 +2302,14 @@
                           onClick={() => selectTeamAssignees('Tổ Địa bàn số 1')}
                           className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-semibold"
                         >
-                          Chọn/Bỏ cả Tổ Địa bàn 1 (6 đ/c)
+                          Chọn/Bỏ cả Tổ Địa bàn 1
                         </button>
                         <button
                           type="button"
                           onClick={() => selectTeamAssignees('Tổ Địa bàn số 2')}
                           className="px-2.5 py-1 rounded bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-semibold"
                         >
-                          Chọn/Bỏ cả Tổ Địa bàn 2 (7 đ/c)
+                          Chọn/Bỏ cả Tổ Địa bàn 2
                         </button>
                       </div>
                     </div>
@@ -1571,7 +2364,7 @@
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
                       <label className="block text-xs font-bold text-amber-950 mb-2">
-                        4. Chỉ huy phụ trách địa bàn theo dõi (Chọn nhiều)
+                        5. Phó Trưởng CAX phụ trách địa bàn theo dõi
                       </label>
                       <div className="space-y-1.5">
                         {STAFF_LIST.filter((s) => s.role === 'commander').map((c) => (
@@ -1583,7 +2376,6 @@
                               className="accent-red-800"
                             />
                             <span className="font-semibold text-slate-900">{c.rank} {c.name}</span>
-                            <span className="text-[11px] text-slate-500">({c.villages.replace('Phụ trách ', '')})</span>
                           </label>
                         ))}
                       </div>
@@ -1591,7 +2383,7 @@
 
                     <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
                       <label className="block text-xs font-bold text-emerald-950 mb-2">
-                        5. Cán bộ Tổ Tham mưu tổng hợp theo dõi, tổng hợp (Chọn nhiều)
+                        6. Cán bộ Tổ Tham mưu tổng hợp theo dõi
                       </label>
                       <div className="space-y-1.5">
                         {STAFF_LIST.filter((s) => s.unit === 'Tổ Tham mưu tổng hợp').map((m) => (
@@ -1623,7 +2415,7 @@
                       <label className="block text-xs font-bold text-slate-700 mb-1">Chỉ tiêu / Kết quả yêu cầu</label>
                       <input
                         type="text"
-                        placeholder="Ví dụ: 100% hộ dân ký cam kết, tổng hợp số liệu..."
+                        placeholder="Ví dụ: 100% cơ sở ký cam kết..."
                         value={taskForm.targetMetric}
                         onChange={(e) => setTaskForm({ ...taskForm, targetMetric: e.target.value })}
                         className="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none"
@@ -1631,25 +2423,64 @@
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Chỉ đạo cụ thể của Chỉ huy</label>
-                    <textarea
-                      rows={2}
-                      value={taskForm.note}
-                      onChange={(e) => setTaskForm({ ...taskForm, note: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none"
-                    />
-                  </div>
-
                   <div className="flex justify-end gap-2 pt-2 border-t">
                     <button type="button" onClick={() => setShowTaskModal(false)} className="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">
                       Hủy bỏ
                     </button>
                     <button type="submit" className="px-5 py-2 text-xs font-bold text-white bg-red-800 hover:bg-red-900 rounded-lg shadow">
-                      Giao nhiệm vụ ({taskForm.assigneeIds.length} CBCS)
+                      Giao nhiệm vụ & Gửi thông báo
                     </button>
                   </div>
                 </form>
+              </div>
+            </div>
+          )}
+
+          {/* ================= MODAL TRƯỞNG CAX CẤP QUYỀN CẬP NHẬT LỊCH TRỰC TUẦN ================= */}
+          {showDutyPermModal && currentUser.role === 'admin' && (
+            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+              <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+                <div className="bg-red-800 text-white px-5 py-4 flex items-center justify-between">
+                  <div>
+                    <h3 className="font-bold text-base">Cấp Quyền Cập Nhật Lịch Trực Tuần</h3>
+                    <p className="text-[11px] text-amber-200">Chọn cán bộ chiến sỹ được phép chỉnh sửa bảng lịch trực cả tuần</p>
+                  </div>
+                  <button onClick={() => setShowDutyPermModal(false)} className="text-red-200 hover:text-white">✕</button>
+                </div>
+
+                <div className="p-5 max-h-[70vh] overflow-y-auto space-y-2">
+                  {STAFF_LIST.filter((s) => s.id !== 'cb_01').map((s) => {
+                    const checked = dutyEditors.includes(s.id);
+                    return (
+                      <label
+                        key={s.id}
+                        className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer ${
+                          checked ? 'bg-amber-50 border-amber-400' : 'bg-white border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        <div>
+                          <span className="font-bold text-xs sm:text-sm text-slate-900">{s.rank} {s.name}</span>
+                          <span className="text-[11px] text-slate-500 block">{s.unit} • {s.domain}</span>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleDutyPermission(s.id)}
+                          className="w-4 h-4 accent-red-800"
+                        />
+                      </label>
+                    );
+                  })}
+                </div>
+
+                <div className="p-4 bg-slate-50 border-t flex justify-end">
+                  <button
+                    onClick={() => setShowDutyPermModal(false)}
+                    className="px-4 py-2 bg-red-800 text-white rounded-lg text-xs font-bold"
+                  >
+                    Hoàn tất cấp quyền
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -1739,178 +2570,6 @@
                     </button>
                     <button type="submit" className="px-4 py-2 text-xs font-semibold text-white bg-red-800 hover:bg-red-900 rounded-lg">
                       Lưu mã PIN mới
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {/* MODAL CẬP NHẬT TIẾN ĐỘ BÁO CÁO */}
-          {editingTask && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-                <div className="bg-slate-800 text-white px-5 py-4 flex items-center justify-between">
-                  <h3 className="font-bold text-base">Báo Cáo Kết Quả Thực Hiện</h3>
-                  <button onClick={() => setEditingTask(null)} className="text-slate-300 hover:text-white">✕</button>
-                </div>
-                <form onSubmit={handleUpdateTask} className="p-5 space-y-4 text-xs sm:text-sm">
-                  <p className="font-bold text-slate-900">{editingTask.title}</p>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Trạng thái</label>
-                    <select
-                      value={editingTask.status}
-                      onChange={(e) => {
-                        const st = e.target.value;
-                        setEditingTask({
-                          ...editingTask,
-                          status: st,
-                          progress: st === 'completed' ? 100 : st === 'pending' ? 0 : editingTask.progress
-                        });
-                      }}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white outline-none"
-                    >
-                      <option value="pending">Chờ triển khai</option>
-                      <option value="in_progress">Đang thực hiện</option>
-                      <option value="completed">Đã hoàn thành</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Tỷ lệ hoàn thành: <strong className="text-red-800">{editingTask.progress}%</strong>
-                    </label>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="5"
-                      value={editingTask.progress}
-                      onChange={(e) => {
-                        const val = Number(e.target.value);
-                        setEditingTask({
-                          ...editingTask,
-                          progress: val,
-                          status: val === 100 ? 'completed' : val > 0 ? 'in_progress' : 'pending'
-                        });
-                      }}
-                      className="w-full accent-red-800"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Nội dung báo cáo kết quả cụ thể (Ghi rõ tên cán bộ/thôn báo cáo)
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={editingTask.note}
-                      onChange={(e) => setEditingTask({ ...editingTask, note: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setEditingTask(null)} className="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">
-                      Đóng
-                    </button>
-                    <button type="submit" className="px-4 py-2 text-xs font-semibold text-white bg-red-800 hover:bg-red-900 rounded-lg">
-                      Cập nhật báo cáo
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {/* MODAL THÊM LỊCH TRỰC BAN */}
-          {showDutyModal && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-                <div className="bg-red-800 text-white px-5 py-4 flex items-center justify-between">
-                  <h3 className="font-bold text-base">Phân Công Lịch Trực Ban & Tiếp Dân</h3>
-                  <button onClick={() => setShowDutyModal(false)} className="text-red-200 hover:text-white">✕</button>
-                </div>
-                <form onSubmit={handleAddDuty} className="p-5 space-y-3 text-xs sm:text-sm">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Ngày trực</label>
-                      <input
-                        type="date"
-                        required
-                        value={newDuty.date}
-                        onChange={(e) => setNewDuty({ ...newDuty, date: e.target.value })}
-                        className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Thứ trong tuần</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Ví dụ: Thứ Năm"
-                        value={newDuty.dayName}
-                        onChange={(e) => setNewDuty({ ...newDuty, dayName: e.target.value })}
-                        className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Chỉ huy trực lãnh đạo</label>
-                    <input
-                      type="text"
-                      required
-                      value={newDuty.commander}
-                      onChange={(e) => setNewDuty({ ...newDuty, commander: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Tổ trực ban 24/24h</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Nhập tên các đồng chí trực ban..."
-                      value={newDuty.dutyTeam}
-                      onChange={(e) => setNewDuty({ ...newDuty, dutyTeam: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Trực tiếp công dân & TTHC</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Nhập cán bộ trực tiếp dân, căn cước, cư trú..."
-                      value={newDuty.citizenReception}
-                      onChange={(e) => setNewDuty({ ...newDuty, citizenReception: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Tổ tuần tra & Xử lý vụ việc</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Nhập tổ tuần tra khép kín địa bàn..."
-                      value={newDuty.patrolTeam}
-                      onChange={(e) => setNewDuty({ ...newDuty, patrolTeam: e.target.value })}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2"
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowDutyModal(false)} className="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">
-                      Hủy
-                    </button>
-                    <button type="submit" className="px-4 py-2 text-xs font-semibold text-white bg-red-800 hover:bg-red-900 rounded-lg">
-                      Lưu lịch trực
                     </button>
                   </div>
                 </form>
