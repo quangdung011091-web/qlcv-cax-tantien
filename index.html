@@ -1048,27 +1048,45 @@
       };
 
       // =========================================================================
-      // KẾT NỐI FIREBASE FIRESTORE
+      // KẾT NỐI FIREBASE FIRESTORE (ĐỒNG BỘ ĐA MÁY CHO 23 CBCS)
       // =========================================================================
       useEffect(() => {
+        let isMounted = true;
+        const unsubscribers = [];
+
         const initCloud = () => {
           if (!window.FirebaseSDK || !DEFAULT_FIREBASE_CONFIG.apiKey) return;
           try {
-            const { initializeApp, getAuth, signInAnonymously, onAuthStateChanged, getFirestore, collection, doc, setDoc, onSnapshot } = window.FirebaseSDK;
-            const app = initializeApp(DEFAULT_FIREBASE_CONFIG, 'cax_tantien_v4_' + Date.now());
+            const {
+              initializeApp,
+              getAuth,
+              signInAnonymously,
+              onAuthStateChanged,
+              getFirestore,
+              collection,
+              doc,
+              setDoc,
+              onSnapshot
+            } = window.FirebaseSDK;
+
+            const app = initializeApp(DEFAULT_FIREBASE_CONFIG, 'cax_tantien_shared_app');
             const auth = getAuth(app);
             const db = getFirestore(app);
+            if (!isMounted) return;
             setDbInstance(db);
 
             signInAnonymously(auth).catch((err) => {
-              console.error(err);
-              setCloudStatusMsg('Chưa bật Anonymous trên Firebase Console');
+              console.error('Lỗi đăng nhập ẩn danh Firebase:', err);
+              if (isMounted) {
+                setIsCloudConnected(false);
+                setCloudStatusMsg('Chưa bật Anonymous trên Firebase Console');
+              }
             });
 
             onAuthStateChanged(auth, (user) => {
-              if (!user) return;
+              if (!user || !isMounted) return;
               setIsCloudConnected(true);
-              setCloudStatusMsg('Đã kết nối dữ liệu trực tuyến dùng chung (23 CBCS)');
+              setCloudStatusMsg('Đã đồng bộ dữ liệu dùng chung (cax-tantien)');
 
               const localSavedUsers = (() => {
                 try {
@@ -1077,76 +1095,102 @@
                   return null;
                 }
               })();
-              const seedUsers = Array.isArray(localSavedUsers) && localSavedUsers.length > 0 ? localSavedUsers : USERS_LIST;
+              const seedUsers =
+                Array.isArray(localSavedUsers) && localSavedUsers.length > 0 ? localSavedUsers : USERS_LIST;
               seedUsers.forEach((u) => {
-                setDoc(doc(db, 'users', u.uid), u, { merge: true }).catch(() => {});
+                setDoc(doc(db, 'users', u.uid), u, { merge: true }).catch((e) =>
+                  console.error('Lỗi khởi tạo user:', e)
+                );
               });
 
-              onSnapshot(collection(db, 'users'), (snapshot) => {
-                if (!snapshot.empty) {
-                  const cloudUsers = snapshot.docs.map((d) => ({ ...d.data(), uid: d.data().uid || d.id }));
-                  cloudUsers.sort((a, b) => (a.uid || '').localeCompare(b.uid || ''));
-                  setStaffList(cloudUsers);
-                  localStorage.setItem('cax_tantien_users_v4', JSON.stringify(cloudUsers));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(collection(db, 'users'), (snapshot) => {
+                  if (!isMounted) return;
+                  if (!snapshot.empty) {
+                    const cloudUsers = snapshot.docs.map((d) => ({ ...d.data(), uid: d.data().uid || d.id }));
+                    cloudUsers.sort((a, b) => (a.uid || '').localeCompare(b.uid || ''));
+                    setStaffList(cloudUsers);
+                    localStorage.setItem('cax_tantien_users_v4', JSON.stringify(cloudUsers));
+                  }
+                })
+              );
 
-              onSnapshot(doc(db, 'cax_tantien_data', 'staff_pins'), (snap) => {
-                if (snap.exists() && snap.data().pins) {
-                  setStaffPins(snap.data().pins);
-                  localStorage.setItem('cax_tantien_pins', JSON.stringify(snap.data().pins));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(doc(db, 'cax_tantien_data', 'staff_pins'), (snap) => {
+                  if (!isMounted) return;
+                  if (snap.exists() && snap.data().pins) {
+                    setStaffPins(snap.data().pins);
+                    localStorage.setItem('cax_tantien_pins', JSON.stringify(snap.data().pins));
+                  }
+                })
+              );
 
-              onSnapshot(doc(db, 'cax_tantien_data', 'weekly_duty_v4'), (snap) => {
-                if (snap.exists() && snap.data().schedule) {
-                  setWeeklyDuty(snap.data().schedule);
-                  localStorage.setItem('cax_tantien_weekly_duty_v4', JSON.stringify(snap.data().schedule));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(doc(db, 'cax_tantien_data', 'weekly_duty_v4'), (snap) => {
+                  if (!isMounted) return;
+                  if (snap.exists() && snap.data().schedule) {
+                    setWeeklyDuty(snap.data().schedule);
+                    localStorage.setItem('cax_tantien_weekly_duty_v4', JSON.stringify(snap.data().schedule));
+                  }
+                })
+              );
 
-              onSnapshot(doc(db, 'cax_tantien_data', 'duty_archive_v4'), (snap) => {
-                if (snap.exists() && Array.isArray(snap.data().archives)) {
-                  setDutyArchive(snap.data().archives);
-                  localStorage.setItem('cax_tantien_duty_archive_v4', JSON.stringify(snap.data().archives));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(doc(db, 'cax_tantien_data', 'duty_archive_v4'), (snap) => {
+                  if (!isMounted) return;
+                  if (snap.exists() && Array.isArray(snap.data().archives)) {
+                    setDutyArchive(snap.data().archives);
+                    localStorage.setItem('cax_tantien_duty_archive_v4', JSON.stringify(snap.data().archives));
+                  }
+                })
+              );
 
-              onSnapshot(doc(db, 'cax_tantien_data', 'duty_permissions_v4'), (snap) => {
-                if (snap.exists() && Array.isArray(snap.data().editors)) {
-                  setDutyEditors(snap.data().editors);
-                  localStorage.setItem('cax_tantien_duty_editors_v4', JSON.stringify(snap.data().editors));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(doc(db, 'cax_tantien_data', 'duty_permissions_v4'), (snap) => {
+                  if (!isMounted) return;
+                  if (snap.exists() && Array.isArray(snap.data().editors)) {
+                    setDutyEditors(snap.data().editors);
+                    localStorage.setItem('cax_tantien_duty_editors_v4', JSON.stringify(snap.data().editors));
+                  }
+                })
+              );
 
-              onSnapshot(doc(db, 'cax_tantien_data', 'village_assignments_v4'), (snap) => {
-                if (snap.exists() && Array.isArray(snap.data().villages)) {
-                  setVillageAssignments(snap.data().villages);
-                  localStorage.setItem('cax_tantien_villages_v4', JSON.stringify(snap.data().villages));
-                }
-              });
+              unsubscribers.push(
+                onSnapshot(doc(db, 'cax_tantien_data', 'village_assignments_v4'), (snap) => {
+                  if (!isMounted) return;
+                  if (snap.exists() && Array.isArray(snap.data().villages)) {
+                    setVillageAssignments(snap.data().villages);
+                    localStorage.setItem('cax_tantien_villages_v4', JSON.stringify(snap.data().villages));
+                  }
+                })
+              );
 
-              onSnapshot(collection(db, 'tasks'), (snapshot) => {
-                if (!snapshot.empty) {
+              unsubscribers.push(
+                onSnapshot(collection(db, 'tasks'), (snapshot) => {
+                  if (!isMounted) return;
                   const list = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
                   list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                   setTasks(list);
                   localStorage.setItem('cax_tantien_tasks_v4', JSON.stringify(list));
-                }
-              });
+                })
+              );
 
-              onSnapshot(collection(db, 'cax_tantien_notifs_v4'), (snapshot) => {
-                if (!snapshot.empty) {
+              unsubscribers.push(
+                onSnapshot(collection(db, 'cax_tantien_notifs_v4'), (snapshot) => {
+                  if (!isMounted) return;
                   const list = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
                   list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                   setNotifications(list);
                   localStorage.setItem('cax_tantien_notifs_v4', JSON.stringify(list));
-                }
-              });
+                })
+              );
             });
           } catch (err) {
-            console.error(err);
-            setCloudStatusMsg('Lỗi kết nối Firebase');
+            console.error('Lỗi khởi tạo Firebase:', err);
+            if (isMounted) {
+              setIsCloudConnected(false);
+              setCloudStatusMsg('Lỗi kết nối Firebase');
+            }
           }
         };
 
@@ -1154,8 +1198,17 @@
           initCloud();
         } else {
           window.addEventListener('firebase-sdk-ready', initCloud);
-          return () => window.removeEventListener('firebase-sdk-ready', initCloud);
         }
+
+        return () => {
+          isMounted = false;
+          window.removeEventListener('firebase-sdk-ready', initCloud);
+          unsubscribers.forEach((unsub) => {
+            try {
+              if (typeof unsub === 'function') unsub();
+            } catch {}
+          });
+        };
       }, []);
 
       // =========================================================================
@@ -3420,6 +3473,21 @@
               </div>
 
               <div className="flex items-center gap-2">
+                <span
+                  title={cloudStatusMsg}
+                  className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg font-semibold border ${
+                    isCloudConnected
+                      ? 'bg-emerald-950/70 text-emerald-200 border-emerald-500/40'
+                      : 'bg-amber-950/70 text-amber-200 border-amber-500/40'
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      isCloudConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                    }`}
+                  ></span>
+                  {isCloudConnected ? 'Đồng bộ chung' : 'Ngoại tuyến'}
+                </span>
                 <div className="relative">
                   <button
                     onClick={() => {
