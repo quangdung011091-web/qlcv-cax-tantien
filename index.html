@@ -1088,21 +1088,9 @@
               setIsCloudConnected(true);
               setCloudStatusMsg('Đã đồng bộ dữ liệu dùng chung (cax-tantien)');
 
-              const localSavedUsers = (() => {
-                try {
-                  return JSON.parse(localStorage.getItem('cax_tantien_users_v4') || 'null');
-                } catch {
-                  return null;
-                }
-              })();
-              const seedUsers =
-                Array.isArray(localSavedUsers) && localSavedUsers.length > 0 ? localSavedUsers : USERS_LIST;
-              seedUsers.forEach((u) => {
-                setDoc(doc(db, 'users', u.uid), u, { merge: true }).catch((e) =>
-                  console.error('Lỗi khởi tạo user:', e)
-                );
-              });
-
+              // Chỉ khởi tạo danh sách mặc định khi collection 'users' trên Firebase hoàn toàn trống
+              // (tránh thiết bị mở sau tự ghi đè dữ liệu cũ từ localStorage lên máy chủ)
+              let hasSeededUsers = false;
               unsubscribers.push(
                 onSnapshot(collection(db, 'users'), (snapshot) => {
                   if (!isMounted) return;
@@ -1111,7 +1099,17 @@
                     cloudUsers.sort((a, b) => (a.uid || '').localeCompare(b.uid || ''));
                     setStaffList(cloudUsers);
                     localStorage.setItem('cax_tantien_users_v4', JSON.stringify(cloudUsers));
+                  } else if (!hasSeededUsers) {
+                    hasSeededUsers = true;
+                    USERS_LIST.forEach((u) => {
+                      setDoc(doc(db, 'users', u.uid), u, { merge: true }).catch((e) =>
+                        console.error('Lỗi khởi tạo user:', e)
+                      );
+                    });
                   }
+                }, (err) => {
+                  console.error('Lỗi đồng bộ danh sách users:', err);
+                  if (isMounted) setCloudStatusMsg('Lỗi đọc dữ liệu users từ Firebase');
                 })
               );
 
@@ -1303,9 +1301,16 @@
       const saveTaskToCloud = async (updatedTask, nextTasks) => {
         setTasks(nextTasks);
         localStorage.setItem('cax_tantien_tasks_v4', JSON.stringify(nextTasks));
-        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+        if (!isCloudConnected || !dbInstance || !window.FirebaseSDK) {
+          alert('Chưa kết nối được máy chủ Firebase! Thay đổi mới chỉ lưu tạm trên thiết bị này.');
+          return;
+        }
+        try {
           const { doc, setDoc } = window.FirebaseSDK;
-          await setDoc(doc(dbInstance, 'tasks', updatedTask.id), updatedTask, { merge: true }).catch(() => {});
+          await setDoc(doc(dbInstance, 'tasks', updatedTask.id), updatedTask, { merge: true });
+        } catch (err) {
+          console.error('Lỗi lưu nhiệm vụ lên Firebase:', err);
+          alert('Không thể lưu dữ liệu lên máy chủ Firebase (Lỗi: ' + (err?.code || err?.message || 'Không rõ') + '). Vui lòng kiểm tra mạng hoặc quyền Rules!');
         }
       };
 
@@ -2743,9 +2748,18 @@
       const handleSaveWeeklyDuty = async () => {
         setWeeklyDuty(draftWeeklyDuty);
         localStorage.setItem('cax_tantien_weekly_duty_v4', JSON.stringify(draftWeeklyDuty));
-        if (isCloudConnected && dbInstance && window.FirebaseSDK) {
+        if (!isCloudConnected || !dbInstance || !window.FirebaseSDK) {
+          alert('Chưa kết nối Firebase! Lịch trực mới chỉ lưu tạm trên thiết bị này.');
+          setIsEditingWeeklyDuty(false);
+          return;
+        }
+        try {
           const { doc, setDoc } = window.FirebaseSDK;
-          await setDoc(doc(dbInstance, 'cax_tantien_data', 'weekly_duty_v4'), { schedule: draftWeeklyDuty }).catch(() => {});
+          await setDoc(doc(dbInstance, 'cax_tantien_data', 'weekly_duty_v4'), { schedule: draftWeeklyDuty });
+        } catch (err) {
+          console.error('Lỗi lưu lịch trực:', err);
+          alert('Không thể đồng bộ lịch trực lên Firebase: ' + (err?.code || err?.message || 'Không rõ'));
+          return;
         }
         setIsEditingWeeklyDuty(false);
         alert('Đã cập nhật Lịch trực tuần và đồng bộ hệ thống cảnh báo trùng lịch!');
